@@ -8,7 +8,7 @@ export function NotFoundPage() {
   return (
     <main className="flex min-h-screen items-center justify-center bg-muted/30 px-6">
       <div className="w-full max-w-md text-center">
-        <p className="bg-gradient-to-br from-indigo-500 to-violet-600 bg-clip-text text-8xl font-extrabold tracking-tight text-transparent">
+        <p className="bg-gradient-to-br from-brand to-brand-accent bg-clip-text text-8xl font-extrabold tracking-tight text-transparent">
           404
         </p>
         <h1 className="mt-4 text-2xl font-semibold">Page not found</h1>

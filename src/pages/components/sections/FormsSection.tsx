@@ -31,6 +31,7 @@ import {
 } from '@/ui/input-group'
 import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from '@/ui/input-otp'
 import { Label } from '@/ui/label'
+import { isValidIndianMobile, PhoneInput } from '@/ui/phone-input'
 import { NativeSelect, NativeSelectOption } from '@/ui/native-select'
 import {
   Questionnaire,
@@ -65,6 +66,7 @@ const students = ['Aarav Sharma', 'Diya Patel', 'Ishaan Gupta', 'Ananya Singh', 
 export function FormsSection() {
   const [date, setDate] = useState<Date | undefined>(() => new Date())
   const [discount, setDiscount] = useState([10])
+  const [phone, setPhone] = useState('')
 
   return (
     <ShowcaseSection id="forms" title="Forms" description="Inputs and form controls">
@@ -74,6 +76,20 @@ export function FormsSection() {
           <Input id="demo-name" placeholder="e.g. Aarav Sharma" />
           <Input type="file" />
           <Input disabled placeholder="Disabled" />
+        </div>
+      </Demo>
+
+      <Demo name="Phone Input (India +91)" file="phone-input">
+        <div className="grid w-full gap-2">
+          <Label htmlFor="demo-phone-in">Guardian mobile</Label>
+          <PhoneInput id="demo-phone-in" value={phone} onValueChange={setPhone} />
+          <p className="text-xs text-muted-foreground">
+            {phone.length === 0
+              ? 'Digits only — paste "+91 98765 43210" and it cleans up.'
+              : isValidIndianMobile(phone)
+                ? '✓ Valid Indian mobile number'
+                : 'Must be 10 digits starting with 6–9'}
+          </p>
         </div>
       </Demo>
 

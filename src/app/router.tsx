@@ -1,4 +1,5 @@
 import { createBrowserRouter, Outlet } from 'react-router'
+import { LoginPage } from '@/pages/LoginPage'
 import { NotFoundPage } from '@/pages/NotFoundPage'
 import { Spinner } from '@/ui/spinner'
 
@@ -20,6 +21,7 @@ export const router = createBrowserRouter([
         path: 'components',
         lazy: async () => ({ Component: (await import('@/pages/components/ComponentsPage')).default }),
       },
+      { path: 'login', element: <LoginPage /> },
       // Add your routes here, e.g.
       // { path: 'students', element: <StudentsPage /> }
     ],

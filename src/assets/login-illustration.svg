@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" fill="none" role="img" aria-label="School building illustration">
+  <!-- ground -->
+  <ellipse cx="240" cy="318" rx="210" ry="22" fill="#fff" fill-opacity=".08"/>
+  <ellipse cx="240" cy="318" rx="150" ry="14" fill="#fff" fill-opacity=".08"/>
+
+  <!-- trees -->
+  <rect x="62" y="250" width="8" height="64" rx="3" fill="#BFDBFE" fill-opacity=".5"/>
+  <circle cx="66" cy="236" r="30" fill="#93C5FD" fill-opacity=".45"/>
+  <circle cx="50" cy="256" r="20" fill="#93C5FD" fill-opacity=".35"/>
+  <rect x="410" y="246" width="8" height="68" rx="3" fill="#BFDBFE" fill-opacity=".5"/>
+  <circle cx="414" cy="230" r="34" fill="#93C5FD" fill-opacity=".45"/>
+  <circle cx="434" cy="254" r="20" fill="#93C5FD" fill-opacity=".35"/>
+
+  <!-- side wings -->
+  <rect x="100" y="196" width="80" height="118" rx="4" fill="#DBEAFE"/>
+  <rect x="300" y="196" width="80" height="118" rx="4" fill="#DBEAFE"/>
+  <rect x="96" y="188" width="88" height="12" rx="3" fill="#BFDBFE"/>
+  <rect x="296" y="188" width="88" height="12" rx="3" fill="#BFDBFE"/>
+  <!-- wing windows -->
+  <g fill="#3B82F6" fill-opacity=".55">
+    <rect x="114" y="214" width="20" height="24" rx="3"/>
+    <rect x="146" y="214" width="20" height="24" rx="3"/>
+    <rect x="114" y="256" width="20" height="24" rx="3"/>
+    <rect x="146" y="256" width="20" height="24" rx="3"/>
+    <rect x="314" y="214" width="20" height="24" rx="3"/>
+    <rect x="346" y="214" width="20" height="24" rx="3"/>
+    <rect x="314" y="256" width="20" height="24" rx="3"/>
+    <rect x="346" y="256" width="20" height="24" rx="3"/>
+  </g>
+
+  <!-- main building -->
+  <rect x="170" y="150" width="140" height="164" rx="4" fill="#fff"/>
+  <!-- roof -->
+  <path d="M158 156 240 98l82 58H158Z" fill="#38BDF8"/>
+  <path d="M176 152 240 108l64 44H176Z" fill="#7DD3FC"/>
+  <!-- clock -->
+  <circle cx="240" cy="136" r="13" fill="#fff"/>
+  <circle cx="240" cy="136" r="13" stroke="#2563EB" stroke-width="3"/>
+  <path d="M240 128v8l6 4" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- flag pole + Indian flag -->
+  <rect x="238.5" y="54" width="3" height="48" rx="1.5" fill="#DBEAFE"/>
+  <circle cx="240" cy="53" r="3" fill="#7DD3FC"/>
+  <g transform="translate(242 58)">
+    <rect width="36" height="8" fill="#FF9933"/>
+    <rect y="8" width="36" height="8" fill="#fff"/>
+    <rect y="16" width="36" height="8" fill="#138808"/>
+    <circle cx="18" cy="12" r="3" stroke="#000080" stroke-width=".9"/>
+  </g>
+
+  <!-- pillars -->
+  <g fill="#DBEAFE">
+    <rect x="184" y="166" width="10" height="130" rx="2"/>
+    <rect x="286" y="166" width="10" height="130" rx="2"/>
+  </g>
+  <!-- main windows -->
+  <g fill="#2563EB" fill-opacity=".75">
+    <rect x="204" y="172" width="22" height="28" rx="11"/>
+    <rect x="254" y="172" width="22" height="28" rx="11"/>
+  </g>
+  <!-- door -->
+  <path d="M220 314v-68a20 20 0 0 1 40 0v68h-40Z" fill="#1D4ED8"/>
+  <path d="M240 226v88" stroke="#3B82F6" stroke-width="2"/>
+  <circle cx="234" cy="276" r="2" fill="#7DD3FC"/>
+  <circle cx="246" cy="276" r="2" fill="#7DD3FC"/>
+  <!-- steps -->
+  <rect x="204" y="306" width="72" height="8" rx="2" fill="#BFDBFE"/>
+  <rect x="196" y="312" width="88" height="6" rx="2" fill="#93C5FD"/>
+
+  <!-- books stack (left) -->
+  <g transform="translate(26 270)">
+    <rect x="0" y="30" width="62" height="14" rx="3" fill="#38BDF8"/>
+    <rect x="6" y="16" width="56" height="14" rx="3" fill="#fff"/>
+    <rect x="2" y="2" width="58" height="14" rx="3" fill="#60A5FA"/>
+    <rect x="8" y="6" width="30" height="3" rx="1.5" fill="#fff" fill-opacity=".7"/>
+    <rect x="12" y="21" width="34" height="3" rx="1.5" fill="#3B82F6" fill-opacity=".4"/>
+  </g>
+
+  <!-- graduation cap (right) -->
+  <g transform="translate(392 276)">
+    <path d="M32 0 64 14 32 28 0 14 32 0Z" fill="#fff"/>
+    <path d="M14 21v12c0 5 8 9 18 9s18-4 18-9V21l-18 7-18-7Z" fill="#DBEAFE"/>
+    <path d="M58 16v16" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="58" cy="34" r="3.5" fill="#38BDF8"/>
+  </g>
+
+  <!-- sparkles -->
+  <g fill="#7DD3FC">
+    <path d="M118 120l3 7 7 3-7 3-3 7-3-7-7-3 7-3 3-7Z"/>
+    <path d="M372 108l2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5Z"/>
+  </g>
+  <g fill="#fff" fill-opacity=".6">
+    <circle cx="160" cy="84" r="2.5"/>
+    <circle cx="336" cy="70" r="2"/>
+    <circle cx="396" cy="160" r="2.5"/>
+    <circle cx="84" cy="170" r="2"/>
+  </g>
+</svg>
