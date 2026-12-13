@@ -1,0 +1,13 @@
+/**
+ * Every API call goes through here.
+ *
+ *   import { apiClient, authService, userService } from '@/services'
+ *
+ * To add a service: create `<name>.service.ts` that uses `apiClient`
+ * (get / post / put / patch / delete) and export it below.
+ */
+export { apiClient, setUnauthorizedHandler } from './api-client'
+export { ApiError, getErrorMessage } from './api-error'
+export { authService } from './auth.service'
+export { schoolService } from './school.service'
+export { userService } from './user.service'

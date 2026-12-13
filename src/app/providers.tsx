@@ -1,5 +1,6 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import type { ReactNode } from 'react'
+import { AuthProvider } from '@/features/auth'
 import { Toaster } from '@/ui/sonner'
 import { TooltipProvider } from '@/ui/tooltip'
 
@@ -13,8 +14,8 @@ export function AppProviders({ children }: { children: ReactNode }) {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        {children}
-        <Toaster richColors position="top-right" />
+        <AuthProvider>{children}</AuthProvider>
+        <Toaster richColors position="top-center" />
       </TooltipProvider>
     </QueryClientProvider>
   )
