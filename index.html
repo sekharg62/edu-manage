@@ -4,7 +4,29 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
     <title>Edu Manage</title>
+    <!--
+      Apply the saved theme before the first paint, so a dark-mode user never sees a white flash
+      while the JS bundle loads. 'edu.theme' must match STORAGE_KEYS.THEME (src/constants/storage.ts);
+      next-themes takes over once React starts.
+    -->
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('edu.theme') || 'system'
+          var dark = t === 'dark' || (t === 'system' && matchMedia('(prefers-color-scheme: dark)').matches)
+          var root = document.documentElement
+          root.classList.toggle('dark', dark)
+          root.style.colorScheme = dark ? 'dark' : 'light'
+        } catch (e) {}
+      })()
+    </script>
+    <!-- Page background before the stylesheet arrives (must match --background in src/index.css) -->
+    <style>
+      html { background-color: #f8fafc; }
+      html.dark { background-color: #09090b; }
+    </style>
   </head>
   <body>
     <div id="root"></div>

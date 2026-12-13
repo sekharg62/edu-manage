@@ -1,8 +1,11 @@
 import { createBrowserRouter, Navigate, Outlet } from 'react-router'
 import { ROUTES } from '@/constants'
 import { GuestRoute, ProtectedRoute } from '@/features/auth'
+import { ManageLayout } from '@/layouts/manage/ManageLayout'
+import { ALL_NAV_ITEMS } from '@/layouts/manage/nav-items'
 import { LoginPage } from '@/pages/LoginPage'
-import { ManagePage } from '@/pages/ManagePage'
+import { ComingSoonPage } from '@/pages/manage/ComingSoonPage'
+import { SettingsPage } from '@/pages/manage/SettingsPage'
 import { NotFoundPage } from '@/pages/NotFoundPage'
 import { RegisterPage } from '@/pages/RegisterPage'
 import { PageLoader } from '@/ui/page-loader'
@@ -28,13 +31,21 @@ export const router = createBrowserRouter([
       // Signed-in only
       {
         element: <ProtectedRoute />,
-        children: [{ path: ROUTES.MANAGE, element: <ManagePage /> }],
-      },
-
-      // Component showcase (lazy-loaded so it never adds to the main bundle)
-      {
-        path: ROUTES.COMPONENTS,
-        lazy: async () => ({ Component: (await import('@/pages/components/ComponentsPage')).default }),
+        children: [
+          {
+            path: ROUTES.MANAGE,
+            element: <ManageLayout />,
+            children: [
+              { index: true, element: <Navigate to={ROUTES.MANAGE_DASHBOARD} replace /> },
+              { path: ROUTES.MANAGE_SETTINGS, element: <SettingsPage /> },
+              // Every sidebar item that isn't built yet gets a "Coming soon" page
+              ...ALL_NAV_ITEMS.filter((item) => !item.ready).map((item) => ({
+                path: item.url,
+                element: <ComingSoonPage item={item} />,
+              })),
+            ],
+          },
+        ],
       },
     ],
   },

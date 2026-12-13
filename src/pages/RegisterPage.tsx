@@ -3,7 +3,7 @@ import { AlertCircle, CheckCircle2, XCircle } from 'lucide-react'
 import { type FormEvent, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { toast } from 'sonner'
-import { PASSWORD_MAX_LENGTH, PASSWORD_MIN_LENGTH, ROUTES, SCHOOL_CODE_REGEX } from '@/constants'
+import { PASSWORD_MAX_LENGTH, PASSWORD_MIN_LENGTH, QUERY_KEYS, ROUTES, SCHOOL_CODE_REGEX } from '@/constants'
 import { useAuth } from '@/features/auth'
 import { useDebouncedValue } from '@/hooks/use-debounced-value'
 import { AuthLayout } from '@/layouts/AuthLayout'
@@ -72,7 +72,7 @@ export function RegisterPage() {
   // Live "is this code free?" check, debounced
   const debouncedCode = useDebouncedValue(form.schoolCode, 400)
   const codeCheck = useQuery({
-    queryKey: ['school-code-availability', debouncedCode],
+    queryKey: QUERY_KEYS.SCHOOL_CODE_AVAILABILITY(debouncedCode),
     queryFn: ({ signal }) => schoolService.checkCodeAvailability(debouncedCode, signal),
     enabled: SCHOOL_CODE_REGEX.test(debouncedCode),
     staleTime: 30_000,

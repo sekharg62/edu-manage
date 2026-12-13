@@ -22,13 +22,11 @@ Run `edu-backend` on port 3000 — Vite proxies `/api` to it in development.
 
 ## UI components
 
-Every component lives in `src/ui/` (63 of them, small to big) and is imported as `@/ui/<name>`:
+Every component lives in `src/ui/` and is imported as `@/ui/<name>`. Only the components the app uses are kept:
 
 ```tsx
 import { Button } from '@/ui/button'
 ```
-
-See them all with examples at **http://localhost:5173/components**.
 
 Add a new shadcn component (it lands in `src/ui/` automatically):
 
@@ -62,6 +60,6 @@ src/features/    feature modules (auth: AuthProvider, useAuth, route guards)
 src/ui/          all UI components (shadcn) — @/ui/<name>
 src/hooks/       shared hooks
 src/lib/         token storage, utils
-src/pages/       route pages (components showcase, NotFoundPage)
+src/pages/       route pages (login, register, manage/*, NotFoundPage)
 src/layouts/     page layouts
 ```
