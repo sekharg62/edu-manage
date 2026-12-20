@@ -1,6 +1,7 @@
 import {
   BarChart3,
   BookOpen,
+  CalendarDays,
   CalendarCheck,
   ClipboardCheck,
   ClipboardList,
@@ -11,6 +12,7 @@ import {
   type LucideIcon,
   School,
   Settings,
+  Settings2,
   ShieldCheck,
   Trophy,
   Users,
@@ -47,15 +49,16 @@ export const NAV_GROUPS: NavGroup[] = [
   {
     label: 'Academics',
     items: [
-      { title: 'Students', url: ROUTES.MANAGE_STUDENTS, icon: GraduationCap, description: 'Student records, guardian contact and current class.' },
+      { title: 'Students', url: ROUTES.MANAGE_STUDENTS, icon: GraduationCap, description: 'Student records, guardian contact and current class.', ready: true },
       { title: 'Teachers', url: ROUTES.MANAGE_TEACHERS, icon: Users, description: 'Teacher profiles and the classes and subjects they take.', roles: ADMIN_ONLY, ready: true },
-      { title: 'Classes & sections', url: ROUTES.MANAGE_CLASSES, icon: School, description: 'Classes, sections and class teachers for the academic year.' },
-      { title: 'Subjects', url: ROUTES.MANAGE_SUBJECTS, icon: BookOpen, description: 'Subjects per class and the teacher who takes each.' },
+      { title: 'Classes & sections', url: ROUTES.MANAGE_CLASSES, icon: School, description: 'Classes, sections and class teachers for the academic year.', ready: true },
+      { title: 'Subjects', url: ROUTES.MANAGE_SUBJECTS, icon: BookOpen, description: 'Subjects per class and the teacher who takes each.', ready: true },
     ],
   },
   {
     label: 'Classroom',
     items: [
+      { title: 'Timetable', url: ROUTES.MANAGE_TIMETABLE, icon: CalendarDays, description: 'Weekly schedule of each section and teacher.', ready: true },
       { title: 'Attendance', url: ROUTES.MANAGE_ATTENDANCE, icon: CalendarCheck, description: 'Mark daily attendance and see monthly reports per student.' },
       { title: 'Study notes', url: ROUTES.MANAGE_STUDY_NOTES, icon: FileText, description: 'Upload notes and PDFs for students, organised by subject.' },
       { title: 'Homework', url: ROUTES.MANAGE_HOMEWORK, icon: ClipboardList, description: 'Assign homework with due dates.' },
@@ -77,6 +80,7 @@ export const NAV_GROUPS: NavGroup[] = [
   {
     label: 'Administration',
     items: [
+      { title: 'Academic setup', url: ROUTES.MANAGE_ACADEMIC_SETUP, icon: Settings2, description: 'Academic years, classes offered and bell timings.', roles: ADMIN_ONLY, ready: true },
       { title: 'Reports', url: ROUTES.MANAGE_REPORTS, icon: BarChart3, description: 'Attendance, fee and result reports you can download.', roles: ADMIN_ONLY },
       { title: 'Users & roles', url: ROUTES.MANAGE_USERS, icon: ShieldCheck, description: 'Add teachers and admins, and choose what each can do.', roles: ADMIN_ONLY },
       { title: 'Settings', url: ROUTES.MANAGE_SETTINGS, icon: Settings, description: 'Your profile and app preferences.', ready: true },

@@ -5,12 +5,34 @@ import { ManageLayout } from '@/layouts/manage/ManageLayout'
 import { ALL_NAV_ITEMS } from '@/layouts/manage/nav-items'
 import { LoginPage } from '@/pages/LoginPage'
 import { ComingSoonPage } from '@/pages/manage/ComingSoonPage'
-import { SettingsPage } from '@/pages/manage/SettingsPage'
-import { TeachersPage } from '@/pages/manage/TeachersPage'
 import { NotFoundPage } from '@/pages/NotFoundPage'
 import { RegisterPage } from '@/pages/RegisterPage'
 import { RouteErrorPage } from '@/pages/RouteErrorPage'
 import { PageLoader } from '@/ui/page-loader'
+
+/**
+ * Loads a page's code only when it is first opened, so signing in stays fast.
+ * `adminOnly` wraps it in <AdminOnly> (teachers see "You don't have access").
+ */
+function page(load: () => Promise<{ default: React.ComponentType }>, adminOnly?: string) {
+  return {
+    lazy: async () => {
+      const { default: Page } = await load()
+      return { element: adminOnly ? <AdminOnly pageTitle={adminOnly}><Page /></AdminOnly> : <Page /> }
+    },
+  }
+}
+
+const pages = {
+  settings: () => import('@/pages/manage/SettingsPage').then((m) => ({ default: m.SettingsPage })),
+  teachers: () => import('@/pages/manage/TeachersPage').then((m) => ({ default: m.TeachersPage })),
+  academicSetup: () => import('@/pages/manage/AcademicSetupPage').then((m) => ({ default: m.AcademicSetupPage })),
+  classes: () => import('@/pages/manage/ClassesPage').then((m) => ({ default: m.ClassesPage })),
+  classDetail: () => import('@/pages/manage/ClassDetailPage').then((m) => ({ default: m.ClassDetailPage })),
+  subjects: () => import('@/pages/manage/SubjectsPage').then((m) => ({ default: m.SubjectsPage })),
+  students: () => import('@/pages/manage/StudentsPage').then((m) => ({ default: m.StudentsPage })),
+  timetable: () => import('@/pages/manage/TimetablePage').then((m) => ({ default: m.TimetablePage })),
+}
 
 export const router = createBrowserRouter([
   {
@@ -39,8 +61,16 @@ export const router = createBrowserRouter([
             element: <ManageLayout />,
             children: [
               { index: true, element: <Navigate to={ROUTES.MANAGE_DASHBOARD} replace /> },
-              { path: ROUTES.MANAGE_SETTINGS, element: <SettingsPage /> },
-              { path: ROUTES.MANAGE_TEACHERS, element: <AdminOnly pageTitle="Teachers"><TeachersPage /></AdminOnly> },
+              { path: ROUTES.MANAGE_SETTINGS, ...page(pages.settings) },
+              { path: ROUTES.MANAGE_TEACHERS, ...page(pages.teachers, 'Teachers') },
+              { path: ROUTES.MANAGE_ACADEMIC_SETUP_TAB, ...page(pages.academicSetup, 'Academic setup') },
+              { path: ROUTES.MANAGE_CLASSES, ...page(pages.classes) },
+              { path: ROUTES.MANAGE_CLASSES_MINE, ...page(pages.classes) },
+              { path: ROUTES.MANAGE_CLASSES_ALL, ...page(pages.classes) },
+              { path: ROUTES.MANAGE_CLASS_DETAIL, ...page(pages.classDetail) },
+              { path: ROUTES.MANAGE_SUBJECTS, ...page(pages.subjects) },
+              { path: ROUTES.MANAGE_STUDENTS, ...page(pages.students) },
+              { path: ROUTES.MANAGE_TIMETABLE_TAB, ...page(pages.timetable) },
               // Every sidebar item that isn't built yet gets a "Coming soon" page
               ...ALL_NAV_ITEMS.filter((item) => !item.ready).map((item) => ({
                 path: item.url,

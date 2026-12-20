@@ -56,10 +56,11 @@ src/app/         router + providers
 src/constants/   storage keys, roles, routes, API endpoints, validation rules
 src/services/    apiClient (get/post/put/patch/delete) + auth, school, user services
 src/types/       API request/response types
-src/features/    feature modules (auth: AuthProvider, useAuth, route guards)
+src/features/    feature modules: auth (AuthProvider, useAuth, useIsAdmin, guards), academics (React Query hooks,
+                 setup panels, pickers), classes, students, teachers, timetable (TimetableGrid)
 src/ui/          all UI components (shadcn) — @/ui/<name>
 src/hooks/       shared hooks
 src/lib/         token storage, utils
-src/pages/       route pages (login, register, manage/*, NotFoundPage)
+src/pages/       route pages (login, register, manage/*, NotFoundPage); manage pages load on first open
 src/layouts/     page layouts
 ```

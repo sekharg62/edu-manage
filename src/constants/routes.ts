@@ -11,8 +11,14 @@ export const ROUTES = {
   MANAGE_STUDENTS: '/manage/students',
   MANAGE_TEACHERS: '/manage/teachers',
   MANAGE_CLASSES: '/manage/classes',
+  MANAGE_CLASSES_MINE: '/manage/classes/mine',
+  MANAGE_CLASSES_ALL: '/manage/classes/all',
+  MANAGE_CLASS_DETAIL: '/manage/classes/:classId/:tab?',
+  manageClass: (classId: string, tab?: string) => `/manage/classes/${classId}${tab ? `/${tab}` : ''}`,
   MANAGE_SUBJECTS: '/manage/subjects',
   // Classroom
+  MANAGE_TIMETABLE: '/manage/timetable',
+  MANAGE_TIMETABLE_TAB: '/manage/timetable/:tab?',
   MANAGE_ATTENDANCE: '/manage/attendance',
   MANAGE_STUDY_NOTES: '/manage/study-notes',
   MANAGE_HOMEWORK: '/manage/homework',
@@ -22,7 +28,18 @@ export const ROUTES = {
   // Finance
   MANAGE_FEE_COLLECTION: '/manage/fee-collection',
   // Administration
+  MANAGE_ACADEMIC_SETUP: '/manage/academic-setup',
+  MANAGE_ACADEMIC_SETUP_TAB: '/manage/academic-setup/:tab?',
   MANAGE_REPORTS: '/manage/reports',
   MANAGE_USERS: '/manage/users',
   MANAGE_SETTINGS: '/manage/settings',
+} as const
+
+/** Tab names used in URLs (last path segment). */
+export const TABS = {
+  ACADEMIC_SETUP: ['academic-year', 'classes-offered', 'bell-timings'],
+  CLASSES: ['mine', 'all'],
+  CLASS_DETAIL: ['subjects', 'students', 'timetable'],
+  /** All timetable tabs; the page shows the ones the user's roles allow. */
+  TIMETABLE: ['my-week', 'by-section', 'by-teacher', 'whole-school'],
 } as const

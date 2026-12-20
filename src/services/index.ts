@@ -7,6 +7,15 @@
  * (get / post / put / patch / delete) and export it below.
  */
 export { apiClient, setUnauthorizedHandler } from './api-client'
+export {
+  academicYearService,
+  classService,
+  gradeService,
+  periodService,
+  studentService,
+  subjectService,
+  timetableService,
+} from './academics.service'
 export { ApiError, getErrorMessage } from './api-error'
 export { authService } from './auth.service'
 export { schoolService } from './school.service'

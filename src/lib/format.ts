@@ -18,3 +18,8 @@ export function formatMobile(mobile: string): string {
 export function formatDate(iso: string): string {
   return new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
 }
+
+/** Date-only value (birthday, academic year) stored at UTC midnight → "14 May 2016", same day everywhere. */
+export function formatDateOnly(iso: string): string {
+  return new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
+}

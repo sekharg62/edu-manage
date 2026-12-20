@@ -23,4 +23,41 @@ export const API_ENDPOINTS = {
     ROOT: '/teachers',
     BY_ID: (id: string) => `/teachers/${encodeURIComponent(id)}`,
   },
+  ACADEMIC_YEARS: {
+    ROOT: '/academic-years',
+    CURRENT: '/academic-years/current',
+    BY_ID: (id: string) => `/academic-years/${encodeURIComponent(id)}`,
+  },
+  GRADES: {
+    ROOT: '/grades',
+    ORDER: '/grades/order',
+    BY_ID: (id: string) => `/grades/${encodeURIComponent(id)}`,
+  },
+  SUBJECTS: {
+    ROOT: '/subjects',
+    BY_ID: (id: string) => `/subjects/${encodeURIComponent(id)}`,
+  },
+  CLASSES: {
+    ROOT: '/classes',
+    BY_ID: (id: string) => `/classes/${encodeURIComponent(id)}`,
+    SUBJECTS: (id: string) => `/classes/${encodeURIComponent(id)}/subjects`,
+    COPY_SUBJECTS: (id: string) => `/classes/${encodeURIComponent(id)}/subjects/copy`,
+    SUBJECT: (id: string, entryId: string) => `/classes/${encodeURIComponent(id)}/subjects/${encodeURIComponent(entryId)}`,
+  },
+  STUDENTS: {
+    ROOT: '/students',
+    BY_ID: (id: string) => `/students/${encodeURIComponent(id)}`,
+  },
+  PERIODS: {
+    ROOT: '/periods',
+    BY_ID: (id: string) => `/periods/${encodeURIComponent(id)}`,
+  },
+  TIMETABLE: {
+    ROOT: '/timetable',
+    ME: '/timetable/me',
+    SCHOOL: '/timetable/school',
+    TEACHER: (id: string) => `/timetable/teacher/${encodeURIComponent(id)}`,
+    SLOTS: '/timetable/slots',
+    SLOT: (id: string) => `/timetable/slots/${encodeURIComponent(id)}`,
+  },
 } as const

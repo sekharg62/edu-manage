@@ -16,6 +16,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Spinner } from '@/ui/spinner'
 import { Textarea } from '@/ui/textarea'
 import { useTeacherMutations } from './use-teachers'
+import { DatePicker } from '@/ui/date-picker'
 
 type Form = {
   name: string
@@ -85,7 +86,8 @@ export function TeacherFormDialog({ open, onOpenChange, teacher, currentUserId }
   const errors: Errors = { ...(submitted ? validate(form, isEdit) : {}), ...serverErrors }
   const set = <K extends keyof Form>(key: K) => (value: Form[K]) => {
     setForm((f) => ({ ...f, [key]: value }))
-    setServerErrors((s) => ({ ...s, [key]: undefined }))
+    // Remove the key: an `undefined` value would hide this field's own validation message when merged.
+    setServerErrors(({ [key]: _cleared, ...rest }) => rest)
     setFormError(null)
   }
 
@@ -190,7 +192,7 @@ export function TeacherFormDialog({ open, onOpenChange, teacher, currentUserId }
 
               <Field>
                 <FieldLabel htmlFor="t-joining">Joining date <span className="font-normal text-muted-foreground">(optional)</span></FieldLabel>
-                <Input id="t-joining" type="date" value={form.joiningDate} onChange={(e) => set('joiningDate')(e.target.value)} disabled={saving} />
+                <DatePicker id="t-joining" value={form.joiningDate} onChange={set('joiningDate')} disabled={saving} yearsBack={50} placeholder="Choose" clearable />
               </Field>
 
               <Field>
