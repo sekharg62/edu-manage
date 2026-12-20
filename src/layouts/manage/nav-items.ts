@@ -48,7 +48,7 @@ export const NAV_GROUPS: NavGroup[] = [
     label: 'Academics',
     items: [
       { title: 'Students', url: ROUTES.MANAGE_STUDENTS, icon: GraduationCap, description: 'Student records, guardian contact and current class.' },
-      { title: 'Teachers', url: ROUTES.MANAGE_TEACHERS, icon: Users, description: 'Teacher profiles and the classes and subjects they take.', roles: ADMIN_ONLY },
+      { title: 'Teachers', url: ROUTES.MANAGE_TEACHERS, icon: Users, description: 'Teacher profiles and the classes and subjects they take.', roles: ADMIN_ONLY, ready: true },
       { title: 'Classes & sections', url: ROUTES.MANAGE_CLASSES, icon: School, description: 'Classes, sections and class teachers for the academic year.' },
       { title: 'Subjects', url: ROUTES.MANAGE_SUBJECTS, icon: BookOpen, description: 'Subjects per class and the teacher who takes each.' },
     ],

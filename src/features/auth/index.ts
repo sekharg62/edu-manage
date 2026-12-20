@@ -1,5 +1,6 @@
 export { AuthProvider } from './AuthProvider'
-export { GuestRoute, ProtectedRoute } from './route-guards'
+export { AccessDenied } from './AccessDenied'
+export { AdminOnly, GuestRoute, ProtectedRoute } from './route-guards'
 export { LogoutDialog } from './LogoutDialog'
 export { useAuth } from './use-auth'
 export type { AuthStatus } from './auth-context'

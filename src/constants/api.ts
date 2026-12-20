@@ -19,4 +19,8 @@ export const API_ENDPOINTS = {
     ROOT: '/users',
     BY_ID: (id: string) => `/users/${encodeURIComponent(id)}`,
   },
+  TEACHERS: {
+    ROOT: '/teachers',
+    BY_ID: (id: string) => `/teachers/${encodeURIComponent(id)}`,
+  },
 } as const

@@ -1,4 +1,5 @@
 export * from './api'
+export * from './gender'
 export * from './query-keys'
 export * from './roles'
 export * from './routes'
