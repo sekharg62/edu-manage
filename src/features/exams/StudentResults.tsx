@@ -36,7 +36,7 @@ function ResultCard({ r }: { r: StudentExamResult }) {
     <div className="rounded-lg border">
       <div className="flex items-start justify-between gap-3 border-b px-3 py-2">
         <div>
-          <Link to={`${ROUTES.MANAGE_RESULTS}?exam=${r.exam.id}&section=${r.class.id}`} className="text-sm font-medium hover:underline">
+          <Link to={ROUTES.examSection(r.exam.id, r.class.id)} className="text-sm font-medium hover:underline">
             {r.exam.name}
           </Link>
           <p className="text-xs text-muted-foreground">

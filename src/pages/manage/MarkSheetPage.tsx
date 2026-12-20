@@ -1,6 +1,6 @@
 import { ArrowLeft, CheckCheck, Download, Lock, RotateCcw, Save, Send, Undo2, Upload, UserX } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Link, useBlocker, useParams } from 'react-router'
+import { Link, useBlocker, useNavigate, useParams } from 'react-router'
 import { toast } from 'sonner'
 import { ROUTES, SHEET_STATUS } from '@/constants'
 import { useAuth } from '@/features/auth'
@@ -89,6 +89,7 @@ function SheetEditor({ sheet }: { sheet: MarkSheet }) {
     }
   }
 
+  const navigate = useNavigate()
   // Unsaved marks: warn before leaving the page or closing the tab
   const blocker = useBlocker(({ currentLocation, nextLocation }) => dirty && currentLocation.pathname !== nextLocation.pathname)
   useEffect(() => {
@@ -406,6 +407,8 @@ function SheetEditor({ sheet }: { sheet: MarkSheet }) {
         onConfirm={async () => {
           if (!(await save(true))) throw new Error('Marks were not saved')
           await m.submit.mutateAsync()
+          // Back to the to-do list: the next subject (or the class to approve) is right there
+          navigate(ROUTES.MANAGE_EXAMS)
         }}
         successMessage="Submitted for approval"
       />

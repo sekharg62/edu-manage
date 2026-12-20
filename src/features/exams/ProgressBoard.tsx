@@ -7,6 +7,7 @@ import { Skeleton } from '@/ui/skeleton'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/ui/tooltip'
 import { ClipboardList } from 'lucide-react'
 import { cn } from 'cn'
+import { useAuth, useIsAdmin } from '@/features/auth'
 import { useExamProgress } from './hooks'
 
 const SHORT: Record<MarkSheetStatus, string> = { DRAFT: 'Entering', SUBMITTED: 'Waiting', SENT_BACK: 'Sent back', APPROVED: 'Approved' }
@@ -27,6 +28,11 @@ export function ProgressBoard({ examId }: { examId: string }) {
 }
 
 function Board({ sections, subjects, examId }: ExamProgress & { examId: string }) {
+  const isAdmin = useIsAdmin()
+  const { user } = useAuth()
+  // A teacher can open only sections they're class teacher of or teach in; the rest show as plain status
+  const canOpen = (sec: ExamProgress['sections'][number]) =>
+    isAdmin || sec.classTeacher?.id === user?.id || sec.sheets.some((x) => x.teacher?.id === user?.id)
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap gap-4 text-xs text-muted-foreground">
@@ -52,12 +58,17 @@ function Board({ sections, subjects, examId }: ExamProgress & { examId: string }
           <tbody>
             {sections.map((sec) => {
               const approved = sec.sheets.filter((x) => x.status === 'APPROVED').length
+              const open = canOpen(sec)
               return (
                 <tr key={sec.classId} className="border-b last:border-0">
                   <td className="sticky left-0 bg-card px-3 py-2">
-                    <Link to={ROUTES.examSection(examId, sec.classId)} className="font-medium hover:underline">
-                      {sec.name}
-                    </Link>
+                    {open ? (
+                      <Link to={ROUTES.examSection(examId, sec.classId)} className="font-medium hover:underline">
+                        {sec.name}
+                      </Link>
+                    ) : (
+                      <span className="font-medium">{sec.name}</span>
+                    )}
                     <div className="text-xs text-muted-foreground">
                       {approved}/{sec.sheets.length} approved{sec.classTeacher && ` · ${sec.classTeacher.name}`}
                     </div>
@@ -74,18 +85,24 @@ function Board({ sections, subjects, examId }: ExamProgress & { examId: string }
                       <td key={sub.id} className="px-2 py-2">
                         <Tooltip>
                           <TooltipTrigger asChild>
-                            <Link
-                              to={ROUTES.markSheet(sheet.id)}
-                              className={cn(
-                                'flex flex-col rounded-md px-2 py-1 text-xs hover:ring-1 hover:ring-ring',
-                                SHEET_STATUS[sheet.status].chip,
-                              )}
-                            >
-                              <span className="font-medium">{SHORT[sheet.status]}</span>
-                              <span className="truncate opacity-80">
-                                {sheet.status === 'DRAFT' ? `${sheet.entered}/${sec.students}` : (sheet.teacher?.name.split(' ')[0] ?? '')}
-                              </span>
-                            </Link>
+                            {open ? (
+                              <Link
+                                to={ROUTES.markSheet(sheet.id)}
+                                className={cn(
+                                  'flex flex-col rounded-md px-2 py-1 text-xs hover:ring-1 hover:ring-ring',
+                                  SHEET_STATUS[sheet.status].chip,
+                                )}
+                              >
+                                <CellText sheet={sheet} students={sec.students} />
+                              </Link>
+                            ) : (
+                              <div
+                                tabIndex={0}
+                                className={cn('flex flex-col rounded-md px-2 py-1 text-xs', SHEET_STATUS[sheet.status].chip)}
+                              >
+                                <CellText sheet={sheet} students={sec.students} />
+                              </div>
+                            )}
                           </TooltipTrigger>
                           <TooltipContent>
                             {sub.name}, {sec.name}: {SHEET_STATUS[sheet.status].label}
@@ -109,5 +126,16 @@ function Board({ sections, subjects, examId }: ExamProgress & { examId: string }
         </table>
       </div>
     </div>
+  )
+}
+
+function CellText({ sheet, students }: { sheet: ExamProgress['sections'][number]['sheets'][number]; students: number }) {
+  return (
+    <>
+      <span className="font-medium">{SHORT[sheet.status]}</span>
+      <span className="truncate opacity-80">
+        {sheet.status === 'DRAFT' ? `${sheet.entered}/${students}` : (sheet.teacher?.name.split(' ')[0] ?? '')}
+      </span>
+    </>
   )
 }

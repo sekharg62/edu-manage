@@ -2,9 +2,7 @@ import { createBrowserRouter, Navigate, Outlet } from 'react-router'
 import { ADMIN_ROLES, FINANCE_ROLES, ROUTES, TEACHING_ROLES, type Role } from '@/constants'
 import { GuestRoute, ManageHome, ProtectedRoute, RequireRoles } from '@/features/auth'
 import { ManageLayout } from '@/layouts/manage/ManageLayout'
-import { ALL_NAV_ITEMS } from '@/layouts/manage/nav-items'
 import { LoginPage } from '@/pages/LoginPage'
-import { ComingSoonPage } from '@/pages/manage/ComingSoonPage'
 import { NotFoundPage } from '@/pages/NotFoundPage'
 import { RegisterPage } from '@/pages/RegisterPage'
 import { RouteErrorPage } from '@/pages/RouteErrorPage'
@@ -49,7 +47,6 @@ const pages = {
   exam: () => import('@/pages/manage/ExamPage').then((m) => ({ default: m.ExamPage })),
   sectionReview: () => import('@/pages/manage/SectionReviewPage').then((m) => ({ default: m.SectionReviewPage })),
   markSheet: () => import('@/pages/manage/MarkSheetPage').then((m) => ({ default: m.MarkSheetPage })),
-  results: () => import('@/pages/manage/ResultsPage').then((m) => ({ default: m.ResultsPage })),
 }
 
 export const router = createBrowserRouter([
@@ -95,15 +92,9 @@ export const router = createBrowserRouter([
               { path: ROUTES.MANAGE_EXAM_SECTION, ...page(pages.sectionReview, { title: 'Exams', roles: TEACHING_ROLES }) },
               { path: ROUTES.MANAGE_EXAM, ...page(pages.exam, { title: 'Exams', roles: TEACHING_ROLES }) },
               { path: ROUTES.MANAGE_MARK_SHEET, ...page(pages.markSheet, { title: 'Exams', roles: TEACHING_ROLES }) },
-              { path: ROUTES.MANAGE_RESULTS, ...page(pages.results, { title: 'Results', roles: TEACHING_ROLES }) },
               { path: ROUTES.MANAGE_FEE_RECEIPT, ...page(pages.feeReceipt, { title: 'Fee collection', roles: FINANCE_ROLES }) },
               { path: ROUTES.MANAGE_USERS, ...page(pages.users, { title: 'Users & roles', roles: ADMIN_ROLES }) },
               { path: ROUTES.MANAGE_FEE_COLLECTION_TAB, ...page(pages.fees, { title: 'Fee collection', roles: FINANCE_ROLES }) },
-              // Every sidebar item that isn't built yet gets a "Coming soon" page
-              ...ALL_NAV_ITEMS.filter((item) => !item.ready).map((item) => ({
-                path: item.url,
-                element: <ComingSoonPage item={item} />,
-              })),
             ],
           },
         ],

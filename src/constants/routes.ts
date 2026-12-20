@@ -6,7 +6,6 @@ export const ROUTES = {
 
   MANAGE: '/manage',
   // Overview
-  MANAGE_DASHBOARD: '/manage/dashboard',
   MANAGE_CALENDAR: '/manage/calendar',
   MANAGE_CALENDAR_TAB: '/manage/calendar/:tab?',
   // Academics
@@ -23,8 +22,6 @@ export const ROUTES = {
   MANAGE_TIMETABLE_TAB: '/manage/timetable/:tab?',
   MANAGE_ATTENDANCE: '/manage/attendance',
   MANAGE_ATTENDANCE_TAB: '/manage/attendance/:tab?',
-  MANAGE_STUDY_NOTES: '/manage/study-notes',
-  MANAGE_HOMEWORK: '/manage/homework',
   // Exams
   MANAGE_EXAMS: '/manage/exams',
   MANAGE_EXAMS_TAB: '/manage/exams/:tab?',
@@ -34,7 +31,6 @@ export const ROUTES = {
   examSection: (examId: string, classId: string) => `/manage/exam/${examId}/sections/${classId}`,
   MANAGE_MARK_SHEET: '/manage/mark-sheets/:sheetId',
   markSheet: (sheetId: string) => `/manage/mark-sheets/${sheetId}`,
-  MANAGE_RESULTS: '/manage/results',
   // Finance
   MANAGE_FEE_COLLECTION: '/manage/fee-collection',
   MANAGE_FEE_COLLECTION_TAB: '/manage/fee-collection/:tab?',
@@ -43,7 +39,6 @@ export const ROUTES = {
   // Administration
   MANAGE_ACADEMIC_SETUP: '/manage/academic-setup',
   MANAGE_ACADEMIC_SETUP_TAB: '/manage/academic-setup/:tab?',
-  MANAGE_REPORTS: '/manage/reports',
   MANAGE_USERS: '/manage/users',
   MANAGE_SETTINGS: '/manage/settings',
 } as const

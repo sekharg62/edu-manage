@@ -57,7 +57,7 @@ export function AppSidebar() {
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton size="lg" asChild tooltip={school.data?.name ?? 'Edu Manage'}>
-              <Link to={ROUTES.MANAGE_DASHBOARD} onClick={closeOnMobile}>
+              <Link to={ROUTES.MANAGE} onClick={closeOnMobile}>
                 <div className="flex aspect-square size-8 items-center justify-center rounded-md bg-sidebar-primary text-sidebar-primary-foreground">
                   <GraduationCap className="size-4" />
                 </div>

@@ -38,11 +38,17 @@ export function AdminOnly({ children, pageTitle }: { children: ReactNode; pageTi
 }
 
 /**
- * /manage opens the dashboard, except for finance-only users (an accountant),
- * who have nothing else to see and land on Fee collection.
+ * /manage opens the most useful page for the user's role: admins see Students, teachers
+ * their Timetable (today's classes), and finance-only users (an accountant) Fee collection.
  */
 export function ManageHome() {
   const { user } = useAuth()
-  const financeOnly = hasAnyRole(user?.roles, FINANCE_ROLES) && !hasAnyRole(user?.roles, TEACHING_ROLES)
-  return <Navigate to={financeOnly ? `${ROUTES.MANAGE_FEE_COLLECTION}/collect` : ROUTES.MANAGE_DASHBOARD} replace />
+  const to = hasAnyRole(user?.roles, ADMIN_ROLES)
+    ? ROUTES.MANAGE_STUDENTS
+    : hasAnyRole(user?.roles, TEACHING_ROLES)
+      ? ROUTES.MANAGE_TIMETABLE
+      : hasAnyRole(user?.roles, FINANCE_ROLES)
+        ? `${ROUTES.MANAGE_FEE_COLLECTION}/collect`
+        : ROUTES.MANAGE_SETTINGS
+  return <Navigate to={to} replace />
 }

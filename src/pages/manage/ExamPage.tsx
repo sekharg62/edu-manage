@@ -263,7 +263,14 @@ function ExamResults({ exam }: { exam: ExamDetail }) {
   const { user } = useAuth()
   const progress = useExamProgress(exam.id)
   const [params, setParams] = useSearchParams()
-  const sections = progress.data?.sections ?? []
+  // Teachers only see sections they can open: their own class first, then sections where they teach a subject
+  const all = progress.data?.sections ?? []
+  const sections = isAdmin
+    ? all
+    : [
+        ...all.filter((s) => s.classTeacher?.id === user?.id),
+        ...all.filter((s) => s.classTeacher?.id !== user?.id && s.sheets.some((x) => x.teacher?.id === user?.id)),
+      ]
   const classId = sections.some((s) => s.classId === params.get('section')) ? params.get('section')! : sections[0]?.classId
   const result = useSectionResult(exam.id, classId)
   const section = sections.find((s) => s.classId === classId)
@@ -271,7 +278,13 @@ function ExamResults({ exam }: { exam: ExamDetail }) {
 
   if (progress.isError) return <ErrorState error={progress.error} onRetry={() => progress.refetch()} />
   if (progress.isPending) return <Skeleton className="h-80 w-full" />
-  if (!sections.length) return <NotOpen />
+  if (!all.length) return <NotOpen />
+  if (!sections.length)
+    return (
+      <p className="rounded-lg border border-dashed p-8 text-center text-sm text-muted-foreground">
+        You don’t teach any section in this exam, so there are no results for you to see here.
+      </p>
+    )
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center gap-2">

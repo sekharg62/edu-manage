@@ -16,8 +16,8 @@ export function AccessDenied({ pageTitle }: { pageTitle?: string }) {
           Only school admins can open {pageTitle ? pageTitle.toLowerCase() : 'this page'}. Ask your admin if you need it.
         </p>
         <Button variant="outline" size="sm" className="mt-6" asChild>
-          <Link to={ROUTES.MANAGE_DASHBOARD}>
-            <ArrowLeft /> Back to dashboard
+          <Link to={ROUTES.MANAGE}>
+            <ArrowLeft /> Back to home
           </Link>
         </Button>
       </div>

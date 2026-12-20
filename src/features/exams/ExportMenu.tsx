@@ -45,7 +45,7 @@ export function ExportMenu({
       <DropdownMenuTrigger asChild>
         <Button variant={variant} disabled={busy || !!disabledReason} title={disabledReason ?? undefined}>
           {busy ? <Spinner /> : <Download />}
-          Export results
+          Download results
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="max-h-96 w-64 overflow-y-auto">
