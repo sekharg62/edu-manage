@@ -7,6 +7,8 @@ export const ROUTES = {
   MANAGE: '/manage',
   // Overview
   MANAGE_DASHBOARD: '/manage/dashboard',
+  MANAGE_CALENDAR: '/manage/calendar',
+  MANAGE_CALENDAR_TAB: '/manage/calendar/:tab?',
   // Academics
   MANAGE_STUDENTS: '/manage/students',
   MANAGE_TEACHERS: '/manage/teachers',
@@ -50,4 +52,6 @@ export const TABS = {
   ATTENDANCE: ['take', 'today', 'monthly'],
   /** Fee collection (admins only) */
   FEES: ['collect', 'dues', 'collections', 'setup'],
+  /** School calendar (everyone reads; admins edit) */
+  CALENDAR: ['year', 'month', 'list', 'weekly-offs'],
 } as const

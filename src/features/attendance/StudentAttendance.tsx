@@ -1,7 +1,7 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useState } from 'react'
 import { LOW_ATTENDANCE_PERCENT, STATUS_BY_CODE } from '@/constants'
-import { attendancePercent, countsFromMarks, daysInMonth, formatMonth, formatPercent, shiftMonth, todayString, weekdayOf } from '@/lib/attendance'
+import { attendancePercent, closedDays, countsFromMarks, daysInMonth, specialDayClass, specialDayLabel, formatMonth, formatPercent, shiftMonth, todayString, weekdayOf } from '@/lib/attendance'
 import { Button } from '@/ui/button'
 import { Skeleton } from '@/ui/skeleton'
 import { cn } from 'cn'
@@ -17,7 +17,9 @@ export function StudentAttendance({ studentId }: { studentId: string }) {
 
   if (!q.data) return <Skeleton className="h-56 w-full" />
   const yearPct = attendancePercent(q.data.year)
-  const monthCounts = countsFromMarks(q.data.marks)
+  const closed = closedDays(q.data.specialDays)
+  const special = new Map(q.data.specialDays.map((d) => [d.day, d]))
+  const monthCounts = countsFromMarks(q.data.marks, closed)
   const days = daysInMonth(month)
   const lead = (weekdayOf(month, 1) + 6) % 7 // Monday-first calendar
 
@@ -56,11 +58,16 @@ export function StudentAttendance({ studentId }: { studentId: string }) {
           ))}
           {Array.from({ length: days }, (_, i) => {
             const meta = STATUS_BY_CODE[q.data.marks[i]]
+            const sp = special.get(i + 1)
+            const label = [meta?.label, sp && specialDayLabel(sp)].filter(Boolean).join(' · ')
             return (
               <span
                 key={i}
-                title={meta?.label}
-                className={cn('flex aspect-square items-center justify-center rounded tabular-nums', meta ? meta.solid : 'text-muted-foreground')}
+                title={label || undefined}
+                className={cn(
+                  'flex aspect-square items-center justify-center rounded tabular-nums',
+                  meta && !closed.has(i + 1) ? meta.solid : cn('text-muted-foreground', specialDayClass(sp)),
+                )}
               >
                 {i + 1}
               </span>

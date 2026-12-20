@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight, ClipboardList, Phone, UserX } from 'lucide-react'
+import { CalendarOff, ChevronLeft, ChevronRight, ClipboardList, PartyPopper, Phone, UserX } from 'lucide-react'
 import { ATTENDANCE_STATUSES, GUARDIAN_RELATION_LABELS, LOW_ATTENDANCE_PERCENT } from '@/constants'
 import { attendancePercent, emptyCounts, formatClock, formatDayLong, formatPercent, shiftDate, todayString } from '@/lib/attendance'
 import { formatMobile } from '@/lib/format'
@@ -44,8 +44,26 @@ export function DayOverview({ date, onDate, onTake }: { date: string; onDate: (d
         <div className="rounded-lg border bg-card">
           <EmptyState icon={ClipboardList} title="No sections this year" description="Add sections on the Classes & sections page." />
         </div>
+      ) : day.data.calendar && (day.data.calendar.status === 'HOLIDAY' || day.data.calendar.status === 'WEEKLY_OFF') && !day.data.sections.some((s) => s.session) ? (
+        <div className="rounded-lg border bg-card">
+          <EmptyState
+            icon={CalendarOff}
+            title={day.data.calendar.status === 'HOLIDAY' ? `School closed: ${day.data.calendar.title}` : 'School closed: weekly off'}
+            description="No attendance is taken on this day."
+          />
+        </div>
       ) : (
-        <DayBody data={day.data} onTake={onTake} />
+        <>
+          {day.data.calendar?.status === 'EVENT_DAY' && (
+            <p className="flex items-center gap-2 rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:border-amber-500/40 dark:bg-amber-500/10 dark:text-amber-100">
+              <PartyPopper className="size-4 shrink-0" />
+              <span>
+                <span className="font-medium">Event day: {day.data.calendar.title}.</span> No regular periods; attendance is optional.
+              </span>
+            </p>
+          )}
+          <DayBody data={day.data} onTake={onTake} />
+        </>
       )}
     </div>
   )

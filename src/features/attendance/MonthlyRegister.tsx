@@ -1,7 +1,7 @@
 import { ChevronLeft, ChevronRight, UserX } from 'lucide-react'
 import { ATTENDANCE_STATUSES, LOW_ATTENDANCE_PERCENT, STATUS_BY_CODE } from '@/constants'
 import { ClassSelect } from '@/features/academics/pickers'
-import { attendancePercent, countsFromMarks, daysInMonth, formatMonth, formatPercent, shiftMonth, todayString, weekdayOf } from '@/lib/attendance'
+import { attendancePercent, closedDays, countsFromMarks, daysInMonth, specialDayClass, specialDayLabel, formatMonth, formatPercent, shiftMonth, todayString, weekdayOf } from '@/lib/attendance'
 import type { ClassMonth, ClassSection } from '@/types'
 import { Button } from '@/ui/button'
 import { EmptyState } from '@/ui/empty-state'
@@ -61,6 +61,8 @@ export function MonthlyRegister({
 function Grid({ data, month }: { data: ClassMonth; month: string }) {
   const days = daysInMonth(month)
   const marked = new Set(data.markedDays)
+  const special = new Map(data.specialDays.map((d) => [d.day, d]))
+  const closed = closedDays(data.specialDays)
   const dayList = Array.from({ length: days }, (_, i) => i + 1)
   const presentByDay = dayList.map((d) => data.students.filter((s) => s.marks[d - 1] === 'P' || s.marks[d - 1] === 'L').length)
 
@@ -68,7 +70,7 @@ function Grid({ data, month }: { data: ClassMonth; month: string }) {
     <div className="space-y-2">
       <p className="text-sm text-muted-foreground">
         Register taken on <span className="font-semibold text-foreground tabular-nums">{marked.size}</span> {marked.size === 1 ? 'day' : 'days'} this month.
-        Rows below {LOW_ATTENDANCE_PERCENT}% are highlighted.
+        Rows below {LOW_ATTENDANCE_PERCENT}% are highlighted. Holidays (red) and weekly offs (grey) don’t count; event days are amber.
       </p>
       <div className="overflow-x-auto rounded-lg border bg-card">
         <table className="w-full border-collapse text-xs" style={{ minWidth: 260 + days * 26 }}>
@@ -77,8 +79,13 @@ function Grid({ data, month }: { data: ClassMonth; month: string }) {
               <th className="sticky left-0 z-10 min-w-48 bg-muted px-3 py-2 text-start font-medium text-muted-foreground">Student</th>
               {dayList.map((d) => {
                 const wd = weekdayOf(month, d)
+                const sp = special.get(d)
                 return (
-                  <th key={d} className={cn('w-[26px] px-0 py-1 text-center font-medium text-muted-foreground', wd === 0 && 'bg-muted/80')}>
+                  <th
+                    key={d}
+                    title={sp ? `${d} ${formatMonth(month)} · ${specialDayLabel(sp)}` : undefined}
+                    className={cn('w-[26px] px-0 py-1 text-center font-medium text-muted-foreground', specialDayClass(sp))}
+                  >
                     <div className="tabular-nums">{d}</div>
                     <div className="text-[10px] font-normal opacity-70">{WEEKDAY_LETTER[wd]}</div>
                   </th>
@@ -91,7 +98,7 @@ function Grid({ data, month }: { data: ClassMonth; month: string }) {
           </thead>
           <tbody>
             {data.students.map((s) => {
-              const c = countsFromMarks(s.marks)
+              const c = countsFromMarks(s.marks, closed)
               const pct = attendancePercent(c)
               const low = pct != null && pct < LOW_ATTENDANCE_PERCENT
               return (
@@ -102,9 +109,13 @@ function Grid({ data, month }: { data: ClassMonth; month: string }) {
                   </th>
                   {dayList.map((d) => {
                     const meta = STATUS_BY_CODE[s.marks[d - 1]]
-                    const sunday = weekdayOf(month, d) === 0
+                    const sp = special.get(d)
                     return (
-                      <td key={d} className={cn('p-0.5 text-center', sunday && 'bg-muted/50')} title={meta ? `${d} ${formatMonth(month)}: ${meta.label}` : undefined}>
+                      <td
+                        key={d}
+                        className={cn('p-0.5 text-center', specialDayClass(sp), closed.has(d) && meta && 'opacity-50')}
+                        title={meta ? `${d} ${formatMonth(month)}: ${meta.label}${sp ? ` · ${specialDayLabel(sp)}` : ''}` : sp ? specialDayLabel(sp) : undefined}
+                      >
                         {meta ? (
                           <span className={cn('inline-flex size-[22px] items-center justify-center rounded text-[11px] font-semibold', meta.code === 'P' ? 'text-emerald-700 dark:text-emerald-400' : meta.solid)}>
                             {meta.code}

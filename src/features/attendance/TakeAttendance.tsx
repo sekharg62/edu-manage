@@ -1,12 +1,12 @@
-import { CalendarCheck, CheckCheck, ChevronLeft, ChevronRight, Lock, MessageSquare, RotateCcw, UserX } from 'lucide-react'
+import { CalendarCheck, CalendarOff, CheckCheck, ChevronLeft, ChevronRight, Lock, MessageSquare, PartyPopper, RotateCcw, UserX } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { useBlocker } from 'react-router'
+import { Link, useBlocker } from 'react-router'
 import { toast } from 'sonner'
-import { ATTENDANCE_STATUSES, STATUS_BY_CODE, STATUS_META } from '@/constants'
+import { ATTENDANCE_STATUSES, ROUTES, STATUS_BY_CODE, STATUS_META } from '@/constants'
 import { ClassSelect } from '@/features/academics/pickers'
 import { attendancePercent, emptyCounts, formatClock, formatDayLong, formatPercent, shiftDate, todayString } from '@/lib/attendance'
 import { getErrorMessage } from '@/services'
-import type { AttendanceRegister, AttendanceStatus, ClassSection } from '@/types'
+import type { AttendanceRegister, AttendanceStatus, CalendarNote, ClassSection } from '@/types'
 import { Alert, AlertDescription, AlertTitle } from '@/ui/alert'
 import { Button } from '@/ui/button'
 import { ConfirmDialog } from '@/ui/confirm-dialog'
@@ -68,22 +68,42 @@ export function TakeAttendance({
         <ErrorState error={register.error} onRetry={() => register.refetch()} />
       ) : register.isPending ? (
         <Skeleton className="h-96 w-full" />
+      ) : isClosed(register.data.calendar) && !register.data.session ? (
+        <div className="rounded-lg border bg-card">
+          <EmptyState
+            icon={CalendarOff}
+            title={register.data.calendar!.status === 'HOLIDAY' ? `Holiday: ${register.data.calendar!.title}` : 'Weekly off'}
+            description="The school is closed on this day, so attendance isn’t taken. Pick another date."
+            action={
+              <Button asChild variant="outline" size="sm">
+                <Link to={`${ROUTES.MANAGE_CALENDAR}/month?month=${date.slice(0, 7)}`}>Open the school calendar</Link>
+              </Button>
+            }
+          />
+        </div>
       ) : register.data.students.length === 0 ? (
         <div className="rounded-lg border bg-card">
           <EmptyState icon={UserX} title="No students in this section" description="Register students on the Students page, then take attendance here." />
         </div>
       ) : (
         // Remount when the section or day changes, so the draft starts fresh from the server.
-        <RegisterSheet key={`${classId}|${date}`} classId={classId} date={date} data={register.data} isSunday={new Date(`${date}T00:00:00Z`).getUTCDay() === 0} />
+        <RegisterSheet key={`${classId}|${date}`} classId={classId} date={date} data={register.data} />
       )}
     </div>
   )
 }
 
-function RegisterSheet({ classId, date, data, isSunday }: { classId: string; date: string; data: AttendanceRegister; isSunday: boolean }) {
+/** Holidays and weekly offs: no attendance. */
+function isClosed(note: CalendarNote | null) {
+  return note?.status === 'HOLIDAY' || note?.status === 'WEEKLY_OFF'
+}
+
+function RegisterSheet({ classId, date, data }: { classId: string; date: string; data: AttendanceRegister }) {
   const save = useSaveRegister()
   const taken = !!data.session
-  const readOnly = !data.canEdit
+  const closed = isClosed(data.calendar)
+  // A day made a holiday after its register was taken: kept for the record, no longer editable
+  const readOnly = !data.canEdit || closed
   const initial = useMemo(
     () => new Map(data.students.map((s) => [s.id, { status: s.status ?? 'PRESENT', remark: s.remark ?? '' } satisfies Mark])),
     [data.students],
@@ -153,7 +173,16 @@ function RegisterSheet({ classId, date, data, isSunday }: { classId: string; dat
 
   return (
     <div className="space-y-3">
-      {readOnly ? (
+      {closed ? (
+        <Alert>
+          <CalendarOff />
+          <AlertTitle>{data.calendar!.status === 'HOLIDAY' ? `Now a holiday: ${data.calendar!.title}` : 'Now a weekly off'}</AlertTitle>
+          <AlertDescription>
+            This register was taken before the day was closed on the school calendar. It’s kept for the record but doesn’t count towards
+            attendance %.
+          </AlertDescription>
+        </Alert>
+      ) : readOnly ? (
         <Alert>
           <Lock />
           <AlertTitle>View only</AlertTitle>
@@ -162,10 +191,24 @@ function RegisterSheet({ classId, date, data, isSunday }: { classId: string; dat
       ) : !taken ? (
         <Alert>
           <CalendarCheck />
-          <AlertTitle>Not taken yet{isSunday && ' · this is a Sunday'}</AlertTitle>
+          <AlertTitle>Not taken yet</AlertTitle>
           <AlertDescription>Everyone starts as Present: tap only the students who aren’t. Keys P, A, L, H and V work on a selected row.</AlertDescription>
         </Alert>
       ) : null}
+      {data.calendar?.status === 'EVENT_DAY' && (
+        <Alert className="border-amber-300 bg-amber-50 text-amber-900 dark:border-amber-500/40 dark:bg-amber-500/10 dark:text-amber-100">
+          <PartyPopper />
+          <AlertTitle>Event day: {data.calendar.title}</AlertTitle>
+          <AlertDescription className="text-inherit">No regular periods today. Attendance is optional and counts as a school day.</AlertDescription>
+        </Alert>
+      )}
+      {data.calendar?.status === 'WORKING' && data.calendar.title && (
+        <Alert>
+          <CalendarCheck />
+          <AlertTitle>Extra working day: {data.calendar.title}</AlertTitle>
+          <AlertDescription>The school is open today although it’s usually a weekly off.</AlertDescription>
+        </Alert>
+      )}
 
       {/* Summary */}
       <div className="flex flex-wrap items-center gap-2 rounded-lg border bg-card p-3">

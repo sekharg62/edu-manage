@@ -43,6 +43,7 @@ const pages = {
   attendance: () => import('@/pages/manage/AttendancePage').then((m) => ({ default: m.AttendancePage })),
   users: () => import('@/pages/manage/UsersPage').then((m) => ({ default: m.UsersPage })),
   fees: () => import('@/pages/manage/FeesPage').then((m) => ({ default: m.FeesPage })),
+  calendar: () => import('@/pages/manage/CalendarPage').then((m) => ({ default: m.CalendarPage })),
   feeReceipt: () => import('@/pages/manage/FeeReceiptPage').then((m) => ({ default: m.FeeReceiptPage })),
 }
 
@@ -74,6 +75,7 @@ export const router = createBrowserRouter([
             children: [
               { index: true, element: <ManageHome /> },
               { path: ROUTES.MANAGE_SETTINGS, ...page(pages.settings) },
+              { path: ROUTES.MANAGE_CALENDAR_TAB, ...page(pages.calendar) },
               { path: ROUTES.MANAGE_TEACHERS, ...page(pages.teachers, { title: 'Teachers', roles: ADMIN_ROLES }) },
               { path: ROUTES.MANAGE_ACADEMIC_SETUP_TAB, ...page(pages.academicSetup, { title: 'Academic setup', roles: ADMIN_ROLES }) },
               { path: ROUTES.MANAGE_CLASSES, ...page(pages.classes, { title: 'Classes & sections', roles: TEACHING_ROLES }) },

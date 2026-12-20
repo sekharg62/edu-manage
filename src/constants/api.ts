@@ -60,6 +60,13 @@ export const API_ENDPOINTS = {
     SLOTS: '/timetable/slots',
     SLOT: (id: string) => `/timetable/slots/${encodeURIComponent(id)}`,
   },
+  CALENDAR: {
+    ROOT: '/calendar',
+    EVENTS: '/calendar/events',
+    EVENT: (id: string) => `/calendar/events/${encodeURIComponent(id)}`,
+    RULES: '/calendar/weekly-off-rules',
+    RULE: (id: string) => `/calendar/weekly-off-rules/${encodeURIComponent(id)}`,
+  },
   ATTENDANCE: {
     REGISTER: '/attendance/register',
     DAY: '/attendance/day',

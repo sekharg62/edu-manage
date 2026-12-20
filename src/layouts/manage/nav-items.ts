@@ -2,6 +2,7 @@ import {
   BarChart3,
   BookOpen,
   CalendarDays,
+  CalendarRange,
   CalendarCheck,
   ClipboardCheck,
   ClipboardList,
@@ -47,6 +48,7 @@ export const NAV_GROUPS: NavGroup[] = [
     label: 'Overview',
     items: [
       { title: 'Dashboard', url: ROUTES.MANAGE_DASHBOARD, icon: LayoutDashboard, description: 'Today at a glance: attendance, fees due and upcoming exams.' },
+      { title: 'School calendar', url: ROUTES.MANAGE_CALENDAR, icon: CalendarRange, description: 'Holidays, event days and weekly offs for the year.', ready: true },
     ],
   },
   {

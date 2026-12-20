@@ -1,5 +1,5 @@
 import { STATUS_BY_CODE } from '@/constants'
-import type { MonthMarks, StatusCounts } from '@/types'
+import type { MonthMarks, MonthSpecialDay, StatusCounts } from '@/types'
 
 export const emptyCounts = (): StatusCounts => ({ PRESENT: 0, ABSENT: 0, LATE: 0, HALF_DAY: 0, LEAVE: 0 })
 
@@ -13,14 +13,37 @@ export function attendancePercent(c: StatusCounts): number | null {
   return Math.round(((c.PRESENT + c.LATE + c.HALF_DAY / 2) / total) * 1000) / 10
 }
 
-/** Counts from a month string such as "PPA-L". */
-export function countsFromMarks(marks: MonthMarks): StatusCounts {
+/** Counts from a month string such as "PPA-L". Days in `skip` (1-based: holidays, weekly offs) don't count. */
+export function countsFromMarks(marks: MonthMarks, skip?: Set<number>): StatusCounts {
   const c = emptyCounts()
-  for (const ch of marks) {
-    const meta = STATUS_BY_CODE[ch]
+  for (let i = 0; i < marks.length; i++) {
+    if (skip?.has(i + 1)) continue
+    const meta = STATUS_BY_CODE[marks[i]]
     if (meta) c[meta.value]++
   }
   return c
+}
+
+/** Days of the month (1-based) the school was closed: holidays and weekly offs. */
+export function closedDays(special: MonthSpecialDay[]) {
+  return new Set(special.filter((d) => d.status === 'HOLIDAY' || d.status === 'WEEKLY_OFF').map((d) => d.day))
+}
+
+/** Background for a special day in attendance grids. */
+export function specialDayClass(d: MonthSpecialDay | undefined) {
+  if (!d) return ''
+  if (d.status === 'HOLIDAY') return 'bg-rose-50 dark:bg-rose-500/10'
+  if (d.status === 'WEEKLY_OFF') return 'bg-muted/70'
+  if (d.status === 'EVENT_DAY') return 'bg-amber-50 dark:bg-amber-500/10'
+  return ''
+}
+
+/** "Holiday: Diwali", "Weekly off", "Event day: Independence Day", "Extra working day: …". */
+export function specialDayLabel(d: MonthSpecialDay) {
+  if (d.status === 'HOLIDAY') return `Holiday: ${d.title}`
+  if (d.status === 'WEEKLY_OFF') return 'Weekly off'
+  if (d.status === 'EVENT_DAY') return `Event day: ${d.title}`
+  return d.title ? `Extra working day: ${d.title}` : 'Working day'
 }
 
 export const formatPercent = (p: number | null) => (p == null ? '—' : `${p % 1 === 0 ? p : p.toFixed(1)}%`)

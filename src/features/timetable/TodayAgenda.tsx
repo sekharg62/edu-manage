@@ -1,17 +1,33 @@
-import { Coffee, PartyPopper } from 'lucide-react'
+import { CalendarOff, Coffee, PartyPopper } from 'lucide-react'
 import { cn } from 'cn'
-import { SCHOOL_DAYS, WEEKDAY_LABELS } from '@/constants'
+import { WEEKDAY_LABELS } from '@/constants'
+import { useCalendar } from '@/features/calendar/hooks'
 import { useNow } from '@/hooks/use-now'
+import { todayString } from '@/lib/attendance'
+import { addDaysTo, weekdayIndex } from '@/lib/calendar'
 import { nowInSchool, toMinutes } from '@/lib/school-day'
-import type { Period, TimetableEntry } from '@/types'
+import type { CalendarDay, Period, TimetableEntry, Weekday } from '@/types'
 import { formatTime } from '@/ui/time-picker'
 import { useTimetableColors } from './colors'
 
-/** A teacher's day at a glance: today's periods in order, with "Now" and "Next" marked. */
+const WEEK: Weekday[] = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN']
+/** How far ahead "Next class" looks (covers a long vacation). */
+const LOOK_AHEAD_DAYS = 45
+
+/**
+ * A teacher's day at a glance: today's periods in order, with "Now" and "Next" marked.
+ * Follows the school calendar: holidays and event days have no periods, an extra working day uses another day's timetable.
+ */
 export function TodayAgenda({ periods, entries }: { periods: Period[]; entries: TimetableEntry[] }) {
   const now = nowInSchool(useNow())
   const swatchOf = useTimetableColors()
-  const today = new Map(entries.filter((e) => e.day === now.day).map((e) => [e.periodId, e]))
+  const date = todayString()
+  const calendar = useCalendar({ from: date, to: addDaysTo(date, LOOK_AHEAD_DAYS) })
+  const special = new Map((calendar.data?.days ?? []).map((d) => [d.date, d]))
+  const info = special.get(date)
+  const noPeriods = info && info.timetableDay === null
+  const runs = info?.timetableDay ?? now.day
+  const today = new Map(noPeriods ? [] : entries.filter((e) => e.day === runs).map((e) => [e.periodId, e]))
   const classes = periods.filter((p) => !p.isBreak && today.has(p.id))
   const next = classes.find((p) => toMinutes(p.startTime) > now.minutes)
   const current = periods.find((p) => toMinutes(p.startTime) <= now.minutes && now.minutes < toMinutes(p.endTime))
@@ -19,10 +35,11 @@ export function TodayAgenda({ periods, entries }: { periods: Period[]; entries: 
 
   let headline: string
   if (classes.length === 0) {
-    const upcoming = nextSchoolDay(now.day, periods, entries)
+    const upcoming = nextSchoolDay(date, special, periods, entries)
+    const why = info?.status === 'HOLIDAY' ? `Holiday: ${info.title}` : info?.status === 'WEEKLY_OFF' ? 'Weekly off' : info?.status === 'EVENT_DAY' ? `${info.title}: no regular periods` : 'No classes today'
     headline = upcoming
-      ? `No classes today · Next: ${WEEKDAY_LABELS[upcoming.entry.day].long}, ${upcoming.entry.subject.name} in ${upcoming.entry.class.name} at ${formatTime(upcoming.period.startTime)}`
-      : 'No classes today'
+      ? `${why} · Next: ${upcoming.label}, ${upcoming.entry.subject.name} in ${upcoming.entry.class.name} at ${formatTime(upcoming.period.startTime)}`
+      : why
   }
   else if (current && today.has(current.id)) headline = `Now: ${today.get(current.id)!.subject.name} in ${today.get(current.id)!.class.name}`
   else if (next) {
@@ -34,7 +51,12 @@ export function TodayAgenda({ periods, entries }: { periods: Period[]; entries: 
     <section className="rounded-lg border bg-card" aria-label="Today">
       <header className="flex flex-wrap items-baseline justify-between gap-2 border-b px-4 py-3">
         <div>
-          <h2 className="font-semibold">Today · {WEEKDAY_LABELS[now.day].long}</h2>
+          <h2 className="font-semibold">
+            Today · {WEEKDAY_LABELS[now.day].long}
+            {info?.status === 'WORKING' && info.title && runs !== now.day && (
+              <span className="font-normal text-muted-foreground"> · {info.title}, {WEEKDAY_LABELS[runs].long}’s timetable</span>
+            )}
+          </h2>
           <p className="text-sm text-muted-foreground">{headline}</p>
         </div>
         {classes.length > 0 && (
@@ -46,7 +68,19 @@ export function TodayAgenda({ periods, entries }: { periods: Period[]; entries: 
       </header>
       {classes.length === 0 ? (
         <div className="flex items-center gap-2 px-4 py-6 text-sm text-muted-foreground">
-          <PartyPopper className="size-4" /> Nothing scheduled. Enjoy the free day.
+          {info?.status === 'HOLIDAY' || info?.status === 'WEEKLY_OFF' ? (
+            <>
+              <CalendarOff className="size-4" /> School is closed today.
+            </>
+          ) : info?.status === 'EVENT_DAY' ? (
+            <>
+              <PartyPopper className="size-4" /> {info.title}: the school is open for the celebration, without regular periods.
+            </>
+          ) : (
+            <>
+              <PartyPopper className="size-4" /> Nothing scheduled. Enjoy the free day.
+            </>
+          )}
         </div>
       ) : (
         <ol className="flex gap-2 overflow-x-auto p-3">
@@ -91,15 +125,23 @@ export function TodayAgenda({ periods, entries }: { periods: Period[]; entries: 
   )
 }
 
-/** The first class on the next day that has any, looking ahead from `today`. */
-function nextSchoolDay(today: TimetableEntry['day'], periods: Period[], entries: TimetableEntry[]) {
+/** The first class after today, skipping holidays, weekly offs and event days on the school calendar. */
+function nextSchoolDay(today: string, special: Map<string, CalendarDay>, periods: Period[], entries: TimetableEntry[]) {
   const order = periods.filter((p) => !p.isBreak)
-  const start = SCHOOL_DAYS.indexOf(today)
-  for (let i = 1; i <= SCHOOL_DAYS.length; i++) {
-    const day = SCHOOL_DAYS[(start + i) % SCHOOL_DAYS.length]
+  for (let i = 1; i <= LOOK_AHEAD_DAYS; i++) {
+    const date = addDaysTo(today, i)
+    const info = special.get(date)
+    if (info && info.timetableDay === null) continue
+    const day = info?.timetableDay ?? WEEK[weekdayIndex(date)]
     for (const period of order) {
       const entry = entries.find((e) => e.day === day && e.periodId === period.id)
-      if (entry) return { entry, period }
+      if (entry) {
+        const label =
+          i === 1
+            ? 'tomorrow'
+            : new Date(`${date}T00:00:00Z`).toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'short', timeZone: 'UTC' })
+        return { entry, period, label }
+      }
     }
   }
   return null
