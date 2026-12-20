@@ -1,6 +1,6 @@
 import { createBrowserRouter, Navigate, Outlet } from 'react-router'
-import { ROUTES } from '@/constants'
-import { AdminOnly, GuestRoute, ProtectedRoute } from '@/features/auth'
+import { ADMIN_ROLES, FINANCE_ROLES, ROUTES, TEACHING_ROLES, type Role } from '@/constants'
+import { GuestRoute, ManageHome, ProtectedRoute, RequireRoles } from '@/features/auth'
 import { ManageLayout } from '@/layouts/manage/ManageLayout'
 import { ALL_NAV_ITEMS } from '@/layouts/manage/nav-items'
 import { LoginPage } from '@/pages/LoginPage'
@@ -12,13 +12,21 @@ import { PageLoader } from '@/ui/page-loader'
 
 /**
  * Loads a page's code only when it is first opened, so signing in stays fast.
- * `adminOnly` wraps it in <AdminOnly> (teachers see "You don't have access").
+ * `access` limits it to some roles; anyone else sees "You don't have access".
  */
-function page(load: () => Promise<{ default: React.ComponentType }>, adminOnly?: string) {
+function page(load: () => Promise<{ default: React.ComponentType }>, access?: { title: string; roles: readonly Role[] }) {
   return {
     lazy: async () => {
       const { default: Page } = await load()
-      return { element: adminOnly ? <AdminOnly pageTitle={adminOnly}><Page /></AdminOnly> : <Page /> }
+      return {
+        element: access ? (
+          <RequireRoles roles={access.roles} pageTitle={access.title}>
+            <Page />
+          </RequireRoles>
+        ) : (
+          <Page />
+        ),
+      }
     },
   }
 }
@@ -33,6 +41,7 @@ const pages = {
   students: () => import('@/pages/manage/StudentsPage').then((m) => ({ default: m.StudentsPage })),
   timetable: () => import('@/pages/manage/TimetablePage').then((m) => ({ default: m.TimetablePage })),
   attendance: () => import('@/pages/manage/AttendancePage').then((m) => ({ default: m.AttendancePage })),
+  users: () => import('@/pages/manage/UsersPage').then((m) => ({ default: m.UsersPage })),
   fees: () => import('@/pages/manage/FeesPage').then((m) => ({ default: m.FeesPage })),
   feeReceipt: () => import('@/pages/manage/FeeReceiptPage').then((m) => ({ default: m.FeeReceiptPage })),
 }
@@ -63,20 +72,21 @@ export const router = createBrowserRouter([
             path: ROUTES.MANAGE,
             element: <ManageLayout />,
             children: [
-              { index: true, element: <Navigate to={ROUTES.MANAGE_DASHBOARD} replace /> },
+              { index: true, element: <ManageHome /> },
               { path: ROUTES.MANAGE_SETTINGS, ...page(pages.settings) },
-              { path: ROUTES.MANAGE_TEACHERS, ...page(pages.teachers, 'Teachers') },
-              { path: ROUTES.MANAGE_ACADEMIC_SETUP_TAB, ...page(pages.academicSetup, 'Academic setup') },
-              { path: ROUTES.MANAGE_CLASSES, ...page(pages.classes) },
-              { path: ROUTES.MANAGE_CLASSES_MINE, ...page(pages.classes) },
-              { path: ROUTES.MANAGE_CLASSES_ALL, ...page(pages.classes) },
-              { path: ROUTES.MANAGE_CLASS_DETAIL, ...page(pages.classDetail) },
-              { path: ROUTES.MANAGE_SUBJECTS, ...page(pages.subjects) },
-              { path: ROUTES.MANAGE_STUDENTS, ...page(pages.students) },
-              { path: ROUTES.MANAGE_TIMETABLE_TAB, ...page(pages.timetable) },
-              { path: ROUTES.MANAGE_ATTENDANCE_TAB, ...page(pages.attendance) },
-              { path: ROUTES.MANAGE_FEE_RECEIPT, ...page(pages.feeReceipt, 'Fee collection') },
-              { path: ROUTES.MANAGE_FEE_COLLECTION_TAB, ...page(pages.fees, 'Fee collection') },
+              { path: ROUTES.MANAGE_TEACHERS, ...page(pages.teachers, { title: 'Teachers', roles: ADMIN_ROLES }) },
+              { path: ROUTES.MANAGE_ACADEMIC_SETUP_TAB, ...page(pages.academicSetup, { title: 'Academic setup', roles: ADMIN_ROLES }) },
+              { path: ROUTES.MANAGE_CLASSES, ...page(pages.classes, { title: 'Classes & sections', roles: TEACHING_ROLES }) },
+              { path: ROUTES.MANAGE_CLASSES_MINE, ...page(pages.classes, { title: 'Classes & sections', roles: TEACHING_ROLES }) },
+              { path: ROUTES.MANAGE_CLASSES_ALL, ...page(pages.classes, { title: 'Classes & sections', roles: TEACHING_ROLES }) },
+              { path: ROUTES.MANAGE_CLASS_DETAIL, ...page(pages.classDetail, { title: 'Classes & sections', roles: TEACHING_ROLES }) },
+              { path: ROUTES.MANAGE_SUBJECTS, ...page(pages.subjects, { title: 'Subjects', roles: TEACHING_ROLES }) },
+              { path: ROUTES.MANAGE_STUDENTS, ...page(pages.students, { title: 'Students', roles: TEACHING_ROLES }) },
+              { path: ROUTES.MANAGE_TIMETABLE_TAB, ...page(pages.timetable, { title: 'Timetable', roles: TEACHING_ROLES }) },
+              { path: ROUTES.MANAGE_ATTENDANCE_TAB, ...page(pages.attendance, { title: 'Attendance', roles: TEACHING_ROLES }) },
+              { path: ROUTES.MANAGE_FEE_RECEIPT, ...page(pages.feeReceipt, { title: 'Fee collection', roles: FINANCE_ROLES }) },
+              { path: ROUTES.MANAGE_USERS, ...page(pages.users, { title: 'Users & roles', roles: ADMIN_ROLES }) },
+              { path: ROUTES.MANAGE_FEE_COLLECTION_TAB, ...page(pages.fees, { title: 'Fee collection', roles: FINANCE_ROLES }) },
               // Every sidebar item that isn't built yet gets a "Coming soon" page
               ...ALL_NAV_ITEMS.filter((item) => !item.ready).map((item) => ({
                 path: item.url,

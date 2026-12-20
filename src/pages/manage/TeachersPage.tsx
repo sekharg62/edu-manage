@@ -137,6 +137,7 @@ export function TeachersPage() {
                           <div className="flex items-center gap-2">
                             <span className="truncate font-medium">{t.name}</span>
                             {t.roles.includes(ROLES.SCHOOL_ADMIN) && <Badge variant="secondary">Admin</Badge>}
+                            {t.roles.includes(ROLES.FINANCE) && <Badge variant="secondary">Finance</Badge>}
                             {t.id === user?.id && <Badge variant="outline">You</Badge>}
                           </div>
                           {t.email && <p className="truncate text-xs text-muted-foreground">{t.email}</p>}

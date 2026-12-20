@@ -1,6 +1,6 @@
 export { AuthProvider } from './AuthProvider'
 export { AccessDenied } from './AccessDenied'
-export { AdminOnly, GuestRoute, ProtectedRoute } from './route-guards'
+export { AdminOnly, GuestRoute, ManageHome, ProtectedRoute, RequireRoles } from './route-guards'
 export { LogoutDialog } from './LogoutDialog'
-export { useAuth, useIsAdmin } from './use-auth'
+export { useAuth, useHasRole, useIsAdmin } from './use-auth'
 export type { AuthStatus } from './auth-context'
