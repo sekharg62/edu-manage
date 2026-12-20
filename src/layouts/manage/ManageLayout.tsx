@@ -11,7 +11,7 @@ import { SidebarInset, SidebarProvider, SidebarTrigger } from '@/ui/sidebar'
 import { ThemeToggle } from '@/ui/theme-toggle'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/ui/tooltip'
 import { AppSidebar } from './AppSidebar'
-import { ALL_NAV_ITEMS } from './nav-items'
+import { ALL_NAV_ITEMS, isNavItemActive } from './nav-items'
 
 /** Sidebar starts the way the user left it (the sidebar saves this cookie on every toggle). */
 function sidebarStartsOpen() {
@@ -21,7 +21,7 @@ function sidebarStartsOpen() {
 /** Shell for every signed-in page: collapsible sidebar + top bar. */
 export function ManageLayout() {
   const { pathname } = useLocation()
-  const current = ALL_NAV_ITEMS.find((item) => pathname === item.url || pathname.startsWith(item.url + '/'))
+  const current = ALL_NAV_ITEMS.find((item) => isNavItemActive(item, pathname))
 
   return (
     <SidebarProvider defaultOpen={sidebarStartsOpen()}>

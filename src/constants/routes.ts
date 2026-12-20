@@ -27,6 +27,13 @@ export const ROUTES = {
   MANAGE_HOMEWORK: '/manage/homework',
   // Exams
   MANAGE_EXAMS: '/manage/exams',
+  MANAGE_EXAMS_TAB: '/manage/exams/:tab?',
+  MANAGE_EXAM: '/manage/exam/:examId/:tab?',
+  manageExam: (examId: string, tab?: string) => `/manage/exam/${examId}${tab ? `/${tab}` : ''}`,
+  MANAGE_EXAM_SECTION: '/manage/exam/:examId/sections/:classId',
+  examSection: (examId: string, classId: string) => `/manage/exam/${examId}/sections/${classId}`,
+  MANAGE_MARK_SHEET: '/manage/mark-sheets/:sheetId',
+  markSheet: (sheetId: string) => `/manage/mark-sheets/${sheetId}`,
   MANAGE_RESULTS: '/manage/results',
   // Finance
   MANAGE_FEE_COLLECTION: '/manage/fee-collection',
@@ -52,6 +59,10 @@ export const TABS = {
   ATTENDANCE: ['take', 'today', 'monthly'],
   /** Fee collection (admins only) */
   FEES: ['collect', 'dues', 'collections', 'setup'],
+  /** Exams page: marks to enter / review, every exam, grading scale (admins) */
+  EXAMS: ['my-marks', 'all', 'grading'],
+  /** One exam: subjects & max marks, marks progress, results */
+  EXAM: ['papers', 'progress', 'results'],
   /** School calendar (everyone reads; admins edit) */
   CALENDAR: ['year', 'month', 'list', 'weekly-offs'],
 } as const

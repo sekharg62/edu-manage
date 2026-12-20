@@ -62,4 +62,38 @@ export const apiClient = {
   delete<T = void>(url: string, config?: AxiosRequestConfig): Promise<T> {
     return http.delete<T>(url, config).then((res) => res.data)
   },
+  /** Uploads one file as multipart form data under `field`. */
+  upload<T>(url: string, file: File, field = 'file'): Promise<T> {
+    const form = new FormData()
+    form.append(field, file)
+    return http.post<T>(url, form, { headers: { 'Content-Type': 'multipart/form-data' } }).then((res) => res.data)
+  },
+  /**
+   * Downloads a file the server sends as an attachment and saves it in the browser
+   * under the server's file name.
+   */
+  async download(url: string, params?: Record<string, string | undefined>): Promise<void> {
+    // validateStatus: error bodies arrive as a Blob, so read the JSON message ourselves
+    const res = await http.get<Blob>(url, { params, responseType: 'blob', validateStatus: () => true })
+    if (res.status >= 400) {
+      let body: { message?: string | string[]; errorCode?: string } = {}
+      try {
+        body = JSON.parse(await res.data.text())
+      } catch {
+        /* not JSON: keep the generic message */
+      }
+      const raw = body.message
+      throw new ApiError(res.status, Array.isArray(raw) ? raw : [raw ?? 'The file could not be downloaded'], body.errorCode)
+    }
+    const disposition = String(res.headers['content-disposition'] ?? '')
+    const filename = /filename="?([^";]+)"?/.exec(disposition)?.[1] ?? 'download'
+    const href = URL.createObjectURL(res.data)
+    const a = document.createElement('a')
+    a.href = href
+    a.download = filename
+    document.body.append(a)
+    a.click()
+    a.remove()
+    setTimeout(() => URL.revokeObjectURL(href), 1000)
+  },
 }

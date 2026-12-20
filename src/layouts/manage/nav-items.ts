@@ -30,7 +30,13 @@ export interface NavItem {
   roles?: readonly Role[]
   /** Page is built (not "coming soon") */
   ready?: boolean
+  /** Other URL prefixes that belong to this item (highlighted in the sidebar) */
+  matches?: string[]
 }
+
+/** True when `pathname` is this item's page or one of its sub-pages. */
+export const isNavItemActive = (item: NavItem, pathname: string) =>
+  [item.url, ...(item.matches ?? [])].some((u) => pathname === u || pathname.startsWith(u + '/'))
 
 export interface NavGroup {
   label: string
@@ -72,8 +78,8 @@ export const NAV_GROUPS: NavGroup[] = [
   {
     label: 'Exams',
     items: [
-      { title: 'Exams', url: ROUTES.MANAGE_EXAMS, icon: ClipboardCheck, description: 'Exams for the year and mark entry by subject.', roles: TEACHING },
-      { title: 'Results', url: ROUTES.MANAGE_RESULTS, icon: Trophy, description: 'Marks, grades and printable report cards.', roles: TEACHING },
+      { title: 'Exams', url: ROUTES.MANAGE_EXAMS, icon: ClipboardCheck, description: 'Exams and class tests, marks entry and approval.', roles: TEACHING, ready: true, matches: ['/manage/exam', '/manage/mark-sheets'] },
+      { title: 'Results', url: ROUTES.MANAGE_RESULTS, icon: Trophy, description: 'Published results by section, with Excel/CSV export for report cards.', roles: TEACHING, ready: true },
     ],
   },
   {

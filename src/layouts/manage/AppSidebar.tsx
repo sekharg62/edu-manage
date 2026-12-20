@@ -31,7 +31,7 @@ import {
   useSidebar,
 } from '@/ui/sidebar'
 import { Skeleton } from '@/ui/skeleton'
-import { type NavGroup, navGroupsFor } from './nav-items'
+import { isNavItemActive, type NavGroup, navGroupsFor } from './nav-items'
 
 export function AppSidebar() {
   const { pathname } = useLocation()
@@ -98,7 +98,7 @@ export function AppSidebar() {
                         <SidebarMenuButton
                           asChild
                           tooltip={item.title}
-                          isActive={pathname === item.url || pathname.startsWith(item.url + '/')}
+                          isActive={isNavItemActive(item, pathname)}
                         >
                           <Link to={item.url} onClick={closeOnMobile}>
                             <item.icon />
@@ -131,7 +131,7 @@ function loadOpenGroups(groups: NavGroup[], pathname: string): Record<string, bo
   } catch {
     // corrupt value: start with everything open
   }
-  const current = groups.find((g) => g.items.some((i) => pathname === i.url || pathname.startsWith(i.url + '/')))
+  const current = groups.find((g) => g.items.some((i) => isNavItemActive(i, pathname)))
   return current ? { ...saved, [current.label]: true } : saved
 }
 

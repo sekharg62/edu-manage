@@ -45,6 +45,11 @@ const pages = {
   fees: () => import('@/pages/manage/FeesPage').then((m) => ({ default: m.FeesPage })),
   calendar: () => import('@/pages/manage/CalendarPage').then((m) => ({ default: m.CalendarPage })),
   feeReceipt: () => import('@/pages/manage/FeeReceiptPage').then((m) => ({ default: m.FeeReceiptPage })),
+  exams: () => import('@/pages/manage/ExamsPage').then((m) => ({ default: m.ExamsPage })),
+  exam: () => import('@/pages/manage/ExamPage').then((m) => ({ default: m.ExamPage })),
+  sectionReview: () => import('@/pages/manage/SectionReviewPage').then((m) => ({ default: m.SectionReviewPage })),
+  markSheet: () => import('@/pages/manage/MarkSheetPage').then((m) => ({ default: m.MarkSheetPage })),
+  results: () => import('@/pages/manage/ResultsPage').then((m) => ({ default: m.ResultsPage })),
 }
 
 export const router = createBrowserRouter([
@@ -86,6 +91,11 @@ export const router = createBrowserRouter([
               { path: ROUTES.MANAGE_STUDENTS, ...page(pages.students, { title: 'Students', roles: TEACHING_ROLES }) },
               { path: ROUTES.MANAGE_TIMETABLE_TAB, ...page(pages.timetable, { title: 'Timetable', roles: TEACHING_ROLES }) },
               { path: ROUTES.MANAGE_ATTENDANCE_TAB, ...page(pages.attendance, { title: 'Attendance', roles: TEACHING_ROLES }) },
+              { path: ROUTES.MANAGE_EXAMS_TAB, ...page(pages.exams, { title: 'Exams', roles: TEACHING_ROLES }) },
+              { path: ROUTES.MANAGE_EXAM_SECTION, ...page(pages.sectionReview, { title: 'Exams', roles: TEACHING_ROLES }) },
+              { path: ROUTES.MANAGE_EXAM, ...page(pages.exam, { title: 'Exams', roles: TEACHING_ROLES }) },
+              { path: ROUTES.MANAGE_MARK_SHEET, ...page(pages.markSheet, { title: 'Exams', roles: TEACHING_ROLES }) },
+              { path: ROUTES.MANAGE_RESULTS, ...page(pages.results, { title: 'Results', roles: TEACHING_ROLES }) },
               { path: ROUTES.MANAGE_FEE_RECEIPT, ...page(pages.feeReceipt, { title: 'Fee collection', roles: FINANCE_ROLES }) },
               { path: ROUTES.MANAGE_USERS, ...page(pages.users, { title: 'Users & roles', roles: ADMIN_ROLES }) },
               { path: ROUTES.MANAGE_FEE_COLLECTION_TAB, ...page(pages.fees, { title: 'Fee collection', roles: FINANCE_ROLES }) },
