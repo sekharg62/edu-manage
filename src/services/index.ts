@@ -19,6 +19,7 @@ export {
 export { ApiError, getErrorMessage } from './api-error'
 export { attendanceService } from './attendance.service'
 export { authService } from './auth.service'
+export { feesService } from './fees.service'
 export { schoolService } from './school.service'
 export { teacherService } from './teacher.service'
 export { userService } from './user.service'

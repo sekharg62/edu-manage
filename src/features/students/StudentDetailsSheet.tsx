@@ -1,6 +1,8 @@
 import { Mail, Pencil, Phone, Star } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { StudentAttendance } from '@/features/attendance/StudentAttendance'
+import { useIsAdmin } from '@/features/auth'
+import { StudentFeeSummary } from '@/features/fees/StudentFeeSummary'
 import { GENDER_LABELS, GUARDIAN_RELATION_LABELS, STUDENT_STATUS_LABELS } from '@/constants'
 import { formatDateOnly, formatMobile, initials } from '@/lib/format'
 import type { Student } from '@/types'
@@ -11,6 +13,7 @@ import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '
 
 /** Read-only student profile with guardian contacts (tap to call). */
 export function StudentDetailsSheet({ student, onClose, onEdit }: { student: Student | null; onClose: () => void; onEdit?: (s: Student) => void }) {
+  const isAdmin = useIsAdmin()
   return (
     <Sheet open={!!student} onOpenChange={(o) => !o && onClose()}>
       <SheetContent className="w-full overflow-y-auto sm:max-w-md">
@@ -75,6 +78,12 @@ export function StudentDetailsSheet({ student, onClose, onEdit }: { student: Stu
                 <h3 className="mb-2 text-xs font-medium tracking-wide text-muted-foreground uppercase">Attendance</h3>
                 <StudentAttendance studentId={student.id} />
               </section>
+              {isAdmin && (
+                <section>
+                  <h3 className="mb-2 text-xs font-medium tracking-wide text-muted-foreground uppercase">Fees</h3>
+                  <StudentFeeSummary studentId={student.id} />
+                </section>
+              )}
               <section>
                 <h3 className="mb-2 text-xs font-medium tracking-wide text-muted-foreground uppercase">Details</h3>
                 <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 text-sm">

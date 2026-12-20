@@ -74,7 +74,7 @@ export const NAV_GROUPS: NavGroup[] = [
   {
     label: 'Finance',
     items: [
-      { title: 'Fee collection', url: ROUTES.MANAGE_FEE_COLLECTION, icon: IndianRupee, description: 'Fee invoices, payments, receipts and dues.', roles: ADMIN_ONLY },
+      { title: 'Fee collection', url: ROUTES.MANAGE_FEE_COLLECTION, icon: IndianRupee, description: 'Collect fees, print receipts, follow up on dues.', roles: ADMIN_ONLY, ready: true },
     ],
   },
   {

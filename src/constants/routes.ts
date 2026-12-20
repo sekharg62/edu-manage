@@ -28,6 +28,9 @@ export const ROUTES = {
   MANAGE_RESULTS: '/manage/results',
   // Finance
   MANAGE_FEE_COLLECTION: '/manage/fee-collection',
+  MANAGE_FEE_COLLECTION_TAB: '/manage/fee-collection/:tab?',
+  MANAGE_FEE_RECEIPT: '/manage/fee-collection/receipts/:receiptId',
+  feeReceipt: (id: string) => `/manage/fee-collection/receipts/${id}`,
   // Administration
   MANAGE_ACADEMIC_SETUP: '/manage/academic-setup',
   MANAGE_ACADEMIC_SETUP_TAB: '/manage/academic-setup/:tab?',
@@ -45,4 +48,6 @@ export const TABS = {
   TIMETABLE: ['my-week', 'by-section', 'by-teacher', 'whole-school'],
   /** Take attendance (everyone), Today (admins), Monthly register */
   ATTENDANCE: ['take', 'today', 'monthly'],
+  /** Fee collection (admins only) */
+  FEES: ['collect', 'dues', 'collections', 'setup'],
 } as const

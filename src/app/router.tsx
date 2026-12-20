@@ -33,6 +33,8 @@ const pages = {
   students: () => import('@/pages/manage/StudentsPage').then((m) => ({ default: m.StudentsPage })),
   timetable: () => import('@/pages/manage/TimetablePage').then((m) => ({ default: m.TimetablePage })),
   attendance: () => import('@/pages/manage/AttendancePage').then((m) => ({ default: m.AttendancePage })),
+  fees: () => import('@/pages/manage/FeesPage').then((m) => ({ default: m.FeesPage })),
+  feeReceipt: () => import('@/pages/manage/FeeReceiptPage').then((m) => ({ default: m.FeeReceiptPage })),
 }
 
 export const router = createBrowserRouter([
@@ -73,6 +75,8 @@ export const router = createBrowserRouter([
               { path: ROUTES.MANAGE_STUDENTS, ...page(pages.students) },
               { path: ROUTES.MANAGE_TIMETABLE_TAB, ...page(pages.timetable) },
               { path: ROUTES.MANAGE_ATTENDANCE_TAB, ...page(pages.attendance) },
+              { path: ROUTES.MANAGE_FEE_RECEIPT, ...page(pages.feeReceipt, 'Fee collection') },
+              { path: ROUTES.MANAGE_FEE_COLLECTION_TAB, ...page(pages.fees, 'Fee collection') },
               // Every sidebar item that isn't built yet gets a "Coming soon" page
               ...ALL_NAV_ITEMS.filter((item) => !item.ready).map((item) => ({
                 path: item.url,
