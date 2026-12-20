@@ -20,6 +20,7 @@ export const ROUTES = {
   MANAGE_TIMETABLE: '/manage/timetable',
   MANAGE_TIMETABLE_TAB: '/manage/timetable/:tab?',
   MANAGE_ATTENDANCE: '/manage/attendance',
+  MANAGE_ATTENDANCE_TAB: '/manage/attendance/:tab?',
   MANAGE_STUDY_NOTES: '/manage/study-notes',
   MANAGE_HOMEWORK: '/manage/homework',
   // Exams
@@ -42,4 +43,6 @@ export const TABS = {
   CLASS_DETAIL: ['subjects', 'students', 'timetable'],
   /** All timetable tabs; the page shows the ones the user's roles allow. */
   TIMETABLE: ['my-week', 'by-section', 'by-teacher', 'whole-school'],
+  /** Take attendance (everyone), Today (admins), Monthly register */
+  ATTENDANCE: ['take', 'today', 'monthly'],
 } as const

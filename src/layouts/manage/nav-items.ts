@@ -59,7 +59,7 @@ export const NAV_GROUPS: NavGroup[] = [
     label: 'Classroom',
     items: [
       { title: 'Timetable', url: ROUTES.MANAGE_TIMETABLE, icon: CalendarDays, description: 'Weekly schedule of each section and teacher.', ready: true },
-      { title: 'Attendance', url: ROUTES.MANAGE_ATTENDANCE, icon: CalendarCheck, description: 'Mark daily attendance and see monthly reports per student.' },
+      { title: 'Attendance', url: ROUTES.MANAGE_ATTENDANCE, icon: CalendarCheck, description: 'Mark daily attendance and see monthly reports per student.', ready: true },
       { title: 'Study notes', url: ROUTES.MANAGE_STUDY_NOTES, icon: FileText, description: 'Upload notes and PDFs for students, organised by subject.' },
       { title: 'Homework', url: ROUTES.MANAGE_HOMEWORK, icon: ClipboardList, description: 'Assign homework with due dates.' },
     ],

@@ -60,4 +60,10 @@ export const API_ENDPOINTS = {
     SLOTS: '/timetable/slots',
     SLOT: (id: string) => `/timetable/slots/${encodeURIComponent(id)}`,
   },
+  ATTENDANCE: {
+    REGISTER: '/attendance/register',
+    DAY: '/attendance/day',
+    CLASS_MONTH: (classId: string) => `/attendance/classes/${encodeURIComponent(classId)}/month`,
+    STUDENT_MONTH: (studentId: string) => `/attendance/students/${encodeURIComponent(studentId)}/month`,
+  },
 } as const

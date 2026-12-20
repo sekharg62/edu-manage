@@ -20,4 +20,9 @@ export const QUERY_KEYS = {
   MY_TIMETABLE: ['timetable', 'me'] as const,
   SCHOOL_TIMETABLE: ['timetable', 'school'] as const,
   TEACHER_TIMETABLE: (teacherId: string) => ['timetable', 'teacher', teacherId] as const,
+  ATTENDANCE: ['attendance'] as const,
+  ATTENDANCE_REGISTER: (classId: string, date: string) => ['attendance', 'register', classId, date] as const,
+  ATTENDANCE_DAY: (date: string) => ['attendance', 'day', date] as const,
+  ATTENDANCE_CLASS_MONTH: (classId: string, month: string) => ['attendance', 'class-month', classId, month] as const,
+  ATTENDANCE_STUDENT_MONTH: (studentId: string, month: string) => ['attendance', 'student-month', studentId, month] as const,
 }

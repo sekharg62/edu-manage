@@ -32,6 +32,7 @@ const pages = {
   subjects: () => import('@/pages/manage/SubjectsPage').then((m) => ({ default: m.SubjectsPage })),
   students: () => import('@/pages/manage/StudentsPage').then((m) => ({ default: m.StudentsPage })),
   timetable: () => import('@/pages/manage/TimetablePage').then((m) => ({ default: m.TimetablePage })),
+  attendance: () => import('@/pages/manage/AttendancePage').then((m) => ({ default: m.AttendancePage })),
 }
 
 export const router = createBrowserRouter([
@@ -71,6 +72,7 @@ export const router = createBrowserRouter([
               { path: ROUTES.MANAGE_SUBJECTS, ...page(pages.subjects) },
               { path: ROUTES.MANAGE_STUDENTS, ...page(pages.students) },
               { path: ROUTES.MANAGE_TIMETABLE_TAB, ...page(pages.timetable) },
+              { path: ROUTES.MANAGE_ATTENDANCE_TAB, ...page(pages.attendance) },
               // Every sidebar item that isn't built yet gets a "Coming soon" page
               ...ALL_NAV_ITEMS.filter((item) => !item.ready).map((item) => ({
                 path: item.url,

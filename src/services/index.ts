@@ -17,6 +17,7 @@ export {
   timetableService,
 } from './academics.service'
 export { ApiError, getErrorMessage } from './api-error'
+export { attendanceService } from './attendance.service'
 export { authService } from './auth.service'
 export { schoolService } from './school.service'
 export { teacherService } from './teacher.service'

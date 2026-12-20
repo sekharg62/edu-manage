@@ -138,7 +138,7 @@ export function useClass(id: string | undefined) {
 }
 
 export function useClassMutations() {
-  const refresh = [K.CLASSES, K.GRADES, K.SUBJECTS, K.STUDENTS, K.TIMETABLE]
+  const refresh = [K.CLASSES, K.GRADES, K.SUBJECTS, K.STUDENTS, K.TIMETABLE, K.ATTENDANCE]
   return {
     create: useMutationWithRefresh((b: CreateClassRequest) => classService.create(b), refresh),
     update: useMutationWithRefresh(({ id, body }: { id: string; body: UpdateClassRequest }) => classService.update(id, body), refresh),
@@ -175,7 +175,7 @@ export function useStudents(params: ListStudentsParams, enabled = true) {
 }
 
 export function useStudentMutations() {
-  const refresh = [K.STUDENTS, K.CLASSES]
+  const refresh = [K.STUDENTS, K.CLASSES, K.ATTENDANCE]
   return {
     create: useMutationWithRefresh((b: StudentRequest) => studentService.create(b), refresh),
     update: useMutationWithRefresh(({ id, body }: { id: string; body: Partial<StudentRequest> }) => studentService.update(id, body), refresh),

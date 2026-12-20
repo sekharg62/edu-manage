@@ -1,5 +1,6 @@
 import { Mail, Pencil, Phone, Star } from 'lucide-react'
 import type { ReactNode } from 'react'
+import { StudentAttendance } from '@/features/attendance/StudentAttendance'
 import { GENDER_LABELS, GUARDIAN_RELATION_LABELS, STUDENT_STATUS_LABELS } from '@/constants'
 import { formatDateOnly, formatMobile, initials } from '@/lib/format'
 import type { Student } from '@/types'
@@ -70,6 +71,10 @@ export function StudentDetailsSheet({ student, onClose, onEdit }: { student: Stu
                 </ul>
               </section>
 
+              <section>
+                <h3 className="mb-2 text-xs font-medium tracking-wide text-muted-foreground uppercase">Attendance</h3>
+                <StudentAttendance studentId={student.id} />
+              </section>
               <section>
                 <h3 className="mb-2 text-xs font-medium tracking-wide text-muted-foreground uppercase">Details</h3>
                 <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 text-sm">
